@@ -4,23 +4,23 @@ const AboutPage = () => {
   const navigate = useNavigate();
 
   return (
-    <main className="min-h-screen bg-[#050414] text-slate-100">
-      <section className="mx-auto flex max-w-4xl flex-col gap-12 px-6 py-24">
+    <main className="route-page">
+      <section className="mx-auto flex max-w-4xl flex-col gap-8">
         <header className="space-y-4 text-center sm:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8245ec]">
+          <p className="eyebrow">
             About
           </p>
-          <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl">
+          <h1 className="display-title">
             I build thoughtful, resilient web experiences.
           </h1>
-          <p className="text-base text-slate-400 sm:text-lg">
+          <p className="lead">
             I am Jay Gupta, a full-stack developer focused on solving problems with clean design
             and dependable code. My daily toolkit includes the MERN stack, rapid prototyping, and a
             curiosity for how people interact with digital products.
           </p>
         </header>
 
-        <section className="space-y-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl shadow-[#8245ec]/20 backdrop-blur">
+        <section className="panel panel-pad space-y-6">
           <h2 className="text-2xl font-semibold text-white">What drives my work</h2>
           <ul className="grid gap-6 md:grid-cols-2">
             <li className="space-y-2">
@@ -54,7 +54,7 @@ const AboutPage = () => {
           </ul>
         </section>
 
-        <section className="rounded-3xl border border-[#8245ec]/30 bg-[#8245ec]/10 p-8 text-center sm:text-left">
+        <section className="panel panel-pad text-center sm:text-left">
           <h2 className="text-2xl font-semibold text-white">Let&apos;s collaborate</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
             I&apos;m always excited to tackle new challenges—whether it&apos;s refining an existing platform or
@@ -62,7 +62,7 @@ const AboutPage = () => {
           </p>
           <button
             onClick={() => navigate("/contact")}
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-[#8245ec] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8245ec]/40 transition hover:scale-[1.015] hover:bg-[#9f5df7] cursor-pointer"
+            className="btn mt-6"
           >
             Start a conversation
           </button>
