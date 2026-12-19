@@ -1,8 +1,38 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import SectionHeading from "../SectionHeading";
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Trophy, Medal, Award, TrendingUp, BarChart3, Sparkles, Crown, Star, Filter, ArrowUpDown, User, Users, Pencil, Check } from 'lucide-react';
 import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://portfolio-backend-bfkl.onrender.com';
+
+const gameConfigs = [
+  { id: '2048', name: '2048', emoji: '🔢', storageKey: '2048-best', category: 'puzzle', gradient: 'from-purple-600 to-pink-600' },
+  { id: 'snake', name: 'Snake', emoji: '🐍', storageKey: 'snake-high-score', category: 'classic', gradient: 'from-green-600 to-emerald-600' },
+  { id: 'tictactoe', name: 'Tic Tac Toe', emoji: '⭕', storageKey: 'tictactoe-score', category: 'classic', gradient: 'from-blue-600 to-cyan-600' },
+  { id: 'memory', name: 'Memory Match', emoji: '🎯', storageKey: 'memory-best', category: 'puzzle', gradient: 'from-pink-600 to-rose-600' },
+  { id: 'minesweeper', name: 'Minesweeper', emoji: '💣', storageKey: 'minesweeper-best', category: 'puzzle', gradient: 'from-red-600 to-orange-600' },
+  { id: 'simon', name: 'Simon Says', emoji: '🎵', storageKey: 'simon-best', category: 'puzzle', gradient: 'from-cyan-600 to-teal-600' },
+  { id: 'wordle', name: 'Wordle', emoji: '📝', storageKey: 'wordle-wins', category: 'puzzle', gradient: 'from-yellow-600 to-amber-600' },
+  { id: 'flappy', name: 'Flappy Bird', emoji: '🐦', storageKey: 'flappy-high-score', category: 'reaction', gradient: 'from-sky-600 to-cyan-600' },
+  { id: 'typing', name: 'Speed Typing', emoji: '⌨️', storageKey: 'typing-best', category: 'reaction', gradient: 'from-violet-600 to-purple-600' },
+  { id: 'color', name: 'Color Guess', emoji: '🎨', storageKey: 'color-best', category: 'puzzle', gradient: 'from-fuchsia-600 to-pink-600' },
+  { id: 'reaction', name: 'Reaction Time', emoji: '⚡', storageKey: 'reaction-best', category: 'reaction', gradient: 'from-amber-600 to-yellow-600' },
+  { id: 'number', name: 'Number Guess', emoji: '🔢', storageKey: 'number-best', category: 'luck', gradient: 'from-indigo-600 to-blue-600' },
+  { id: 'rps', name: 'Rock Paper Scissors', emoji: '✊', storageKey: 'rps-wins', category: 'luck', gradient: 'from-rose-600 to-red-600' },
+  { id: 'whack', name: 'Whack-a-Mole', emoji: '🔨', storageKey: 'whack-high-score', category: 'reaction', gradient: 'from-orange-600 to-amber-600' },
+  { id: 'math', name: 'Math Quiz', emoji: '🧮', storageKey: 'math-best', category: 'puzzle', gradient: 'from-blue-600 to-indigo-600' },
+  { id: 'pattern', name: 'Pattern Lock', emoji: '🔐', storageKey: 'pattern-best', category: 'puzzle', gradient: 'from-purple-600 to-violet-600' },
+  { id: 'bubble', name: 'Bubble Pop', emoji: '🫧', storageKey: 'bubble-high-score', category: 'reaction', gradient: 'from-cyan-600 to-blue-600' },
+  { id: 'trivia', name: 'Quiz Trivia', emoji: '🧠', storageKey: 'trivia-best', category: 'puzzle', gradient: 'from-emerald-600 to-teal-600' },
+  { id: 'hangman', name: 'Hangman', emoji: '🎯', storageKey: 'hangman-wins', category: 'puzzle', gradient: 'from-slate-600 to-gray-600' },
+  { id: 'dice', name: 'Dice Roll', emoji: '🎲', storageKey: 'dice-wins', category: 'luck', gradient: 'from-red-600 to-rose-600' },
+  { id: 'scramble', name: 'Word Scramble', emoji: '🔤', storageKey: 'scramble-best', category: 'puzzle', gradient: 'from-teal-600 to-green-600' },
+  { id: 'tap', name: 'Tap Speed', emoji: '👆', storageKey: 'tap-best', category: 'reaction', gradient: 'from-orange-600 to-red-600' },
+  { id: 'emoji', name: 'Emoji Match', emoji: '😊', storageKey: 'emoji-best', category: 'reaction', gradient: 'from-pink-600 to-purple-600' },
+  { id: 'card', name: 'High Card', emoji: '🃏', storageKey: 'card-wins', category: 'luck', gradient: 'from-violet-600 to-indigo-600' },
+  { id: 'target', name: 'Target Shoot', emoji: '🎯', storageKey: 'target-high-score', category: 'reaction', gradient: 'from-red-600 to-orange-600' },
+  { id: 'coin', name: 'Coin Flip', emoji: '🪙', storageKey: 'coin-streak', category: 'luck', gradient: 'from-yellow-600 to-amber-600' },
+];
 
 const Leaderboard = () => {
   const [scores, setScores] = useState([]);
@@ -14,35 +44,6 @@ const Leaderboard = () => {
   const [lastPlayedGames, setLastPlayedGames] = useState([]);
   const [editingUserId, setEditingUserId] = useState(null);
   const [editingUsername, setEditingUsername] = useState('');
-
-  const gameConfigs = [
-    { id: '2048', name: '2048', emoji: '🔢', storageKey: '2048-best', category: 'puzzle', gradient: 'from-purple-600 to-pink-600' },
-    { id: 'snake', name: 'Snake', emoji: '🐍', storageKey: 'snake-high-score', category: 'classic', gradient: 'from-green-600 to-emerald-600' },
-    { id: 'tictactoe', name: 'Tic Tac Toe', emoji: '⭕', storageKey: 'tictactoe-score', category: 'classic', gradient: 'from-blue-600 to-cyan-600' },
-    { id: 'memory', name: 'Memory Match', emoji: '🎯', storageKey: 'memory-best', category: 'puzzle', gradient: 'from-pink-600 to-rose-600' },
-    { id: 'minesweeper', name: 'Minesweeper', emoji: '💣', storageKey: 'minesweeper-best', category: 'puzzle', gradient: 'from-red-600 to-orange-600' },
-    { id: 'simon', name: 'Simon Says', emoji: '🎵', storageKey: 'simon-best', category: 'puzzle', gradient: 'from-cyan-600 to-teal-600' },
-    { id: 'wordle', name: 'Wordle', emoji: '📝', storageKey: 'wordle-wins', category: 'puzzle', gradient: 'from-yellow-600 to-amber-600' },
-    { id: 'flappy', name: 'Flappy Bird', emoji: '🐦', storageKey: 'flappy-high-score', category: 'reaction', gradient: 'from-sky-600 to-cyan-600' },
-    { id: 'typing', name: 'Speed Typing', emoji: '⌨️', storageKey: 'typing-best', category: 'reaction', gradient: 'from-violet-600 to-purple-600' },
-    { id: 'color', name: 'Color Guess', emoji: '🎨', storageKey: 'color-best', category: 'puzzle', gradient: 'from-fuchsia-600 to-pink-600' },
-    { id: 'reaction', name: 'Reaction Time', emoji: '⚡', storageKey: 'reaction-best', category: 'reaction', gradient: 'from-amber-600 to-yellow-600' },
-    { id: 'number', name: 'Number Guess', emoji: '🔢', storageKey: 'number-best', category: 'luck', gradient: 'from-indigo-600 to-blue-600' },
-    { id: 'rps', name: 'Rock Paper Scissors', emoji: '✊', storageKey: 'rps-wins', category: 'luck', gradient: 'from-rose-600 to-red-600' },
-    { id: 'whack', name: 'Whack-a-Mole', emoji: '🔨', storageKey: 'whack-high-score', category: 'reaction', gradient: 'from-orange-600 to-amber-600' },
-    { id: 'math', name: 'Math Quiz', emoji: '🧮', storageKey: 'math-best', category: 'puzzle', gradient: 'from-blue-600 to-indigo-600' },
-    { id: 'pattern', name: 'Pattern Lock', emoji: '🔐', storageKey: 'pattern-best', category: 'puzzle', gradient: 'from-purple-600 to-violet-600' },
-    { id: 'bubble', name: 'Bubble Pop', emoji: '🫧', storageKey: 'bubble-high-score', category: 'reaction', gradient: 'from-cyan-600 to-blue-600' },
-    { id: 'trivia', name: 'Quiz Trivia', emoji: '🧠', storageKey: 'trivia-best', category: 'puzzle', gradient: 'from-emerald-600 to-teal-600' },
-    { id: 'hangman', name: 'Hangman', emoji: '🎯', storageKey: 'hangman-wins', category: 'puzzle', gradient: 'from-slate-600 to-gray-600' },
-    { id: 'dice', name: 'Dice Roll', emoji: '🎲', storageKey: 'dice-wins', category: 'luck', gradient: 'from-red-600 to-rose-600' },
-    { id: 'scramble', name: 'Word Scramble', emoji: '🔤', storageKey: 'scramble-best', category: 'puzzle', gradient: 'from-teal-600 to-green-600' },
-    { id: 'tap', name: 'Tap Speed', emoji: '👆', storageKey: 'tap-best', category: 'reaction', gradient: 'from-orange-600 to-red-600' },
-    { id: 'emoji', name: 'Emoji Match', emoji: '😊', storageKey: 'emoji-best', category: 'reaction', gradient: 'from-pink-600 to-purple-600' },
-    { id: 'card', name: 'High Card', emoji: '🃏', storageKey: 'card-wins', category: 'luck', gradient: 'from-violet-600 to-indigo-600' },
-    { id: 'target', name: 'Target Shoot', emoji: '🎯', storageKey: 'target-high-score', category: 'reaction', gradient: 'from-red-600 to-orange-600' },
-    { id: 'coin', name: 'Coin Flip', emoji: '🪙', storageKey: 'coin-streak', category: 'luck', gradient: 'from-yellow-600 to-amber-600' },
-  ];
 
   useEffect(() => {
     let userId = localStorage.getItem('userId');
@@ -63,7 +64,7 @@ const Leaderboard = () => {
   }, []);
 
   // Function to fetch all scores
-  const fetchAllScores = async () => {
+  const fetchAllScores = useCallback(async () => {
     const allScores = [];
     
     // Try multiple endpoint patterns to fetch all scores
@@ -111,7 +112,7 @@ const Leaderboard = () => {
               });
             });
           }
-        } catch (err) {
+        } catch {
           console.log(`No scores found for ${game.name}`);
         }
       }
@@ -120,7 +121,6 @@ const Leaderboard = () => {
     console.log('Total scores loaded:', allScores.length);
     
     // Also get current user's last played games from localStorage
-    const userId = localStorage.getItem('userId') || 'guest_user';
     const recentPlayed = [];
     
     gameConfigs.forEach(game => {
@@ -141,11 +141,11 @@ const Leaderboard = () => {
     
     setLastPlayedGames(recentPlayed.slice(0, 5));
     setScores(allScores);
-  };
+  }, []);
 
   useEffect(() => {
     fetchAllScores();
-  }, []);
+  }, [fetchAllScores]);
 
   const stats = useMemo(() => {
     const totalGames = scores.length;
@@ -287,22 +287,13 @@ const Leaderboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#050414] py-6 md:py-8 px-3 md:px-4" style={{paddingTop: 'max(1.5rem, env(safe-area-inset-top))', position: 'relative', zIndex: 1, minHeight: '100vh'}}>
-      <div className="max-w-7xl mx-auto" style={{position: 'relative', width: '100%'}}>
-        <div className="text-center mb-8 md:mb-12 px-2">
-          <div className="flex items-center mt-20 md:mt-24 justify-center gap-2 md:gap-3 mb-3 md:mb-4">
-            <Trophy className="w-8 h-8 md:w-10 md:h-10 text-yellow-400" style={{color: '#FBBF24', display: 'block'}} />
-            <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white" style={{color: '#FFFFFF', display: 'block'}}>Leaderboard</h1>
-            <Trophy className="w-8 h-8 md:w-10 md:h-10 text-yellow-400" style={{color: '#FBBF24', display: 'block'}} />
-          </div>
-          <p className="text-white/60 text-base md:text-lg" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'block'}}>Track your best scores across all games</p>
-        </div>
-
-        {/* User Profile Card - Edit Username */}
-        <div className="mb-6 md:mb-8 bg-gradient-to-r from-purple-900/30 to-pink-900/30 backdrop-blur-md border border-purple-500/30 rounded-xl md:rounded-2xl p-4 md:p-6" style={{backgroundColor: 'rgba(88, 28, 135, 0.3)', borderColor: 'rgba(168, 85, 247, 0.3)', display: 'block', width: '100%'}}>
+    <div className="route-page scores-page">
+      <div>
+        <SectionHeading title="Leaderboard">Track your best scores across all games</SectionHeading>
+        <div className="panel p-4 md:p-6 mb-4">
           <div className="flex items-center justify-between gap-3" style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
             <div className="flex items-center gap-3 flex-1 min-w-0" style={{display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1}}>
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0" style={{width: '3rem', height: '3rem', minWidth: '3rem', minHeight: '3rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(to bottom right, #A855F7, #EC4899)'}}>
+              <div className="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center shrink-0">
                 <User className="w-6 h-6 md:w-7 md:h-7 text-white" style={{width: '1.5rem', height: '1.5rem', color: '#FFFFFF'}} />
               </div>
               <div className="min-w-0 flex-1" style={{minWidth: 0, flex: 1, display: 'block'}}>
@@ -315,7 +306,7 @@ const Leaderboard = () => {
                       onChange={(e) => setEditingUsername(e.target.value)}
                       onKeyDown={(e) => handleKeyPress(e, currentUserId)}
                       autoFocus
-                      className="bg-white/20 border border-white/30 rounded-lg px-3 py-2 text-base md:text-lg font-bold text-white focus:outline-none focus:ring-2 focus:ring-purple-500 flex-1"
+                      className="min-w-0 bg-white/20 border border-white/30 rounded-lg px-3 py-2 text-base md:text-lg font-bold text-white focus:outline-none focus:ring-2 focus:ring-purple-500 flex-1"
                       placeholder="Enter your username"
                       style={{
                         fontSize: '1rem',
@@ -364,8 +355,8 @@ const Leaderboard = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8" style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', width: '100%'}}>
-          <div className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 backdrop-blur-md border border-white/10 rounded-xl md:rounded-2xl p-3 md:p-6 text-center min-h-[100px]" style={{backgroundColor: 'rgba(88, 28, 135, 0.3)', borderColor: 'rgba(255, 255, 255, 0.1)', display: 'block'}}>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8">
+          <div className="panel p-3 md:p-6 text-center">
             <div className="flex items-center justify-center gap-1 md:gap-2 mb-1 md:mb-2">
               <BarChart3 className="w-4 h-4 md:w-5 md:h-5 text-purple-400" style={{color: '#C084FC', display: 'block'}} />
               <span className="text-white/60 text-xs md:text-sm font-semibold uppercase tracking-wider" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'inline-block'}}>Games</span>
@@ -373,7 +364,7 @@ const Leaderboard = () => {
             <p className="text-2xl md:text-4xl font-bold text-white" style={{color: '#FFFFFF', display: 'block'}}>{stats.totalGames}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-900/30 to-cyan-900/30 backdrop-blur-md border border-white/10 rounded-xl md:rounded-2xl p-3 md:p-6 text-center min-h-[100px]" style={{backgroundColor: 'rgba(30, 58, 138, 0.3)', borderColor: 'rgba(255, 255, 255, 0.1)', display: 'block'}}>
+          <div className="panel p-3 md:p-6 text-center">
             <div className="flex items-center justify-center gap-1 md:gap-2 mb-1 md:mb-2">
               <TrendingUp className="w-4 h-4 md:w-5 md:h-5 text-cyan-400" style={{color: '#22D3EE', display: 'block'}} />
               <span className="text-white/60 text-xs md:text-sm font-semibold uppercase tracking-wider" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'inline-block'}}>Points</span>
@@ -381,7 +372,7 @@ const Leaderboard = () => {
             <p className="text-2xl md:text-4xl font-bold text-white" style={{color: '#FFFFFF', display: 'block'}}>{stats.totalScore.toLocaleString()}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-orange-900/30 to-amber-900/30 backdrop-blur-md border border-white/10 rounded-xl md:rounded-2xl p-3 md:p-6 text-center min-h-[100px]" style={{backgroundColor: 'rgba(124, 45, 18, 0.3)', borderColor: 'rgba(255, 255, 255, 0.1)', display: 'block'}}>
+          <div className="panel p-3 md:p-6 text-center">
             <div className="flex items-center justify-center gap-1 md:gap-2 mb-1 md:mb-2">
               <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-amber-400" style={{color: '#FBBF24', display: 'block'}} />
               <span className="text-white/60 text-xs md:text-sm font-semibold uppercase tracking-wider" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'inline-block'}}>Average</span>
@@ -389,7 +380,7 @@ const Leaderboard = () => {
             <p className="text-2xl md:text-4xl font-bold text-white" style={{color: '#FFFFFF', display: 'block'}}>{stats.avgScore}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-green-900/30 to-emerald-900/30 backdrop-blur-md border border-white/10 rounded-xl md:rounded-2xl p-3 md:p-6 text-center col-span-2 md:col-span-1 min-h-[100px]" style={{backgroundColor: 'rgba(20, 83, 45, 0.3)', borderColor: 'rgba(255, 255, 255, 0.1)', display: 'block', gridColumn: 'span 2'}}>
+          <div className="panel p-3 md:p-6 text-center">
             <div className="flex items-center justify-center gap-1 md:gap-2 mb-1 md:mb-2">
               <Crown className="w-4 h-4 md:w-5 md:h-5 text-yellow-400" style={{color: '#FBBF24', display: 'block'}} />
               <span className="text-white/60 text-xs md:text-sm font-semibold uppercase tracking-wider" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'inline-block'}}>Top Game</span>
@@ -401,7 +392,7 @@ const Leaderboard = () => {
                   <span className="text-base md:text-xl truncate max-w-[150px]" style={{color: '#FFFFFF', display: 'inline-block'}}>{stats.topGame.name}</span>
                 </>
               ) : (
-                <span className="text-sm md:text-lg text-white/40" style={{color: 'rgba(255, 255, 255, 0.4)', display: 'inline-block'}}>Play a game!</span>
+                <span className="text-sm md:text-lg text-gray-400" style={{color: 'var(--muted)', display: 'inline-block'}}>Play a game!</span>
               )}
             </p>
           </div>
@@ -451,13 +442,12 @@ const Leaderboard = () => {
         )}
 
         <div className="flex justify-center mb-6 relative z-10" style={{position: 'relative', zIndex: 10, display: 'flex', justifyContent: 'center', width: '100%'}}>
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-1 inline-flex" style={{backgroundColor: 'rgba(255, 255, 255, 0.1)', borderColor: 'rgba(255, 255, 255, 0.2)', display: 'inline-flex'}}>
+          <div className="panel p-1 inline-flex">
             <button
               onClick={() => setViewMode('all')}
               className={`flex items-center gap-2 px-3 md:px-4 py-3 rounded-lg transition-all duration-300 touch-manipulation cursor-pointer ${
-                viewMode === 'all' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg' : 'text-white/60 hover:text-white active:bg-white/10'
+                viewMode === 'all' ? 'bg-purple-600 text-white' : 'text-white/60 hover:text-white active:bg-white/10'
               }`}
-              style={{ minHeight: '44px', touchAction: 'manipulation', display: 'flex', alignItems: 'center', gap: '0.5rem', color: viewMode === 'all' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.6)', backgroundColor: viewMode === 'all' ? '#A855F7' : 'transparent' }}
             >
               <Users className="w-4 h-4" style={{display: 'block'}} />
               <span className="font-medium text-sm md:text-base" style={{display: 'inline-block'}}>All Players</span>
@@ -465,9 +455,8 @@ const Leaderboard = () => {
             <button
               onClick={() => setViewMode('myScores')}
               className={`flex items-center gap-2 px-3 md:px-4 py-3 rounded-lg transition-all duration-300 touch-manipulation cursor-pointer ${
-                viewMode === 'myScores' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg' : 'text-white/60 hover:text-white active:bg-white/10'
+                viewMode === 'myScores' ? 'bg-purple-600 text-white' : 'text-white/60 hover:text-white active:bg-white/10'
               }`}
-              style={{ minHeight: '44px', touchAction: 'manipulation', display: 'flex', alignItems: 'center', gap: '0.5rem', color: viewMode === 'myScores' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.6)', backgroundColor: viewMode === 'myScores' ? '#A855F7' : 'transparent' }}
             >
               <User className="w-4 h-4" style={{display: 'block'}} />
               <span className="font-medium text-sm md:text-base" style={{display: 'inline-block'}}>My Scores</span>
@@ -475,14 +464,14 @@ const Leaderboard = () => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 mb-6 relative z-10" style={{position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%', '@media (min-width: 640px)': {flexDirection: 'row'}}}>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 mb-6 relative z-10" style={{position: 'relative', zIndex: 10, display: 'flex', gap: '0.75rem', width: '100%', '@media (min-width: 640px)': {flexDirection: 'row'}}}>
           <div className="flex items-center gap-2 flex-1 sm:flex-initial" style={{display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1', width: '100%'}}>
             <Filter className="w-5 h-5 text-white/60 flex-shrink-0" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'block', flexShrink: 0}} />
             <select
+              aria-label="Game category"
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3 md:px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 flex-1 sm:flex-initial cursor-pointer"
-              style={{ minHeight: '44px', fontSize: '16px', touchAction: 'manipulation', backgroundColor: 'rgba(255, 255, 255, 0.15)', color: '#FFFFFF', borderColor: 'rgba(255, 255, 255, 0.2)', display: 'block', flex: 1, width: '100%' }}
+              className="panel flex-1 px-4 py-3 text-base"
             >
               <option value="all" style={{backgroundColor: '#1a1a2e', color: '#FFFFFF'}}>All Games</option>
               <option value="classic" style={{backgroundColor: '#1a1a2e', color: '#FFFFFF'}}>Classic</option>
@@ -495,10 +484,10 @@ const Leaderboard = () => {
           <div className="flex items-center gap-2 flex-1 sm:flex-initial" style={{display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1', width: '100%'}}>
             <ArrowUpDown className="w-5 h-5 text-white/60 flex-shrink-0" style={{color: 'rgba(255, 255, 255, 0.6)', display: 'block', flexShrink: 0}} />
             <select
+              aria-label="Sort scores"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3 md:px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 flex-1 sm:flex-initial cursor-pointer"
-              style={{ minHeight: '44px', fontSize: '16px', touchAction: 'manipulation', backgroundColor: 'rgba(255, 255, 255, 0.15)', color: '#FFFFFF', borderColor: 'rgba(255, 255, 255, 0.2)', display: 'block', flex: 1, width: '100%' }}
+              className="panel flex-1 px-4 py-3 text-base"
             >
               <option value="score" style={{backgroundColor: '#1a1a2e', color: '#FFFFFF'}}>Sort by Score</option>
               <option value="name" style={{backgroundColor: '#1a1a2e', color: '#FFFFFF'}}>Sort by Name</option>
@@ -579,7 +568,7 @@ const Leaderboard = () => {
                               onKeyDown={(e) => handleKeyPress(e, game.userId)}
                               onBlur={() => handleSaveUsername(game.userId)}
                               autoFocus
-                              className="bg-white/20 border border-white/30 rounded px-2 py-1 text-xs font-medium text-white focus:outline-none focus:ring-2 focus:ring-purple-500 flex-1"
+                              className="min-w-0 bg-white/20 border border-white/30 rounded px-2 py-1 text-xs font-medium text-white focus:outline-none focus:ring-2 focus:ring-purple-500 flex-1"
                               style={{
                                 fontSize: '0.75rem',
                                 fontWeight: '500',
@@ -639,7 +628,7 @@ const Leaderboard = () => {
                               onKeyDown={(e) => handleKeyPress(e, game.userId)}
                               onBlur={() => handleSaveUsername(game.userId)}
                               autoFocus
-                              className="bg-white/20 border border-white/30 rounded px-2 py-1 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                              className="min-w-0 bg-white/20 border border-white/30 rounded px-2 py-1 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                               style={{
                                 fontSize: '0.875rem',
                                 fontWeight: '500',
@@ -740,7 +729,7 @@ const Leaderboard = () => {
         )}
 
         <div className="mt-6 md:mt-8 text-center space-y-2">
-          <p className="text-white/40 text-xs md:text-sm px-4">
+          <p className="text-gray-400 text-xs md:text-sm px-4">
             {viewMode === 'all' ? 'Showing scores from all players • Your scores are highlighted in purple' : 'Showing only your personal best scores'}
           </p>
         </div>
