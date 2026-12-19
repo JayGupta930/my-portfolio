@@ -1,12 +1,24 @@
-import React, { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import SectionHeading from "../SectionHeading";
+import { useReducedMotion } from "framer-motion";
 import CreativityContact from "../../Creativity/Contact/Contact";
 import VaporizeTextCycle from "../ui/vapour-text-effect";
 import Globe from "../ui/globe";
 import ScrollReveal from "../ScrollReveal";
 
+const codingQuotes = [
+  { text: "console.log('Hello, World!');", lang: "JavaScript" },
+  { text: "print('Code is poetry')", lang: "Python" },
+  { text: "System.out.println(\"Dream big\");", lang: "Java" },
+  { text: "<div>Build the future</div>", lang: "HTML" },
+  { text: "SELECT * FROM dreams;", lang: "SQL" },
+  { text: "echo 'Never stop learning';", lang: "PHP" },
+  { text: "puts 'Elegance matters'", lang: "Ruby" },
+  { text: "fn main() { think_different(); }", lang: "Rust" },
+];
+
 const Creativity = () => {
-  const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
   
   // Typing animation states
   const [displayedText, setDisplayedText] = useState("");
@@ -14,19 +26,9 @@ const Creativity = () => {
   const [isTyping, setIsTyping] = useState(true);
   const [cursorVisible, setCursorVisible] = useState(true);
 
-  const codingQuotes = [
-    { text: "console.log('Hello, World!');", lang: "JavaScript" },
-    { text: "print('Code is poetry')", lang: "Python" },
-    { text: "System.out.println(\"Dream big\");", lang: "Java" },
-    { text: "<div>Build the future</div>", lang: "HTML" },
-    { text: "SELECT * FROM dreams;", lang: "SQL" },
-    { text: "echo 'Never stop learning';", lang: "PHP" },
-    { text: "puts 'Elegance matters'", lang: "Ruby" },
-    { text: "fn main() { think_different(); }", lang: "Rust" },
-  ];
-
   // Typing effect
   useEffect(() => {
+    if (reducedMotion) return;
     const currentQuote = codingQuotes[currentQuoteIndex].text;
     
     if (isTyping) {
@@ -54,30 +56,32 @@ const Creativity = () => {
         setIsTyping(true);
       }
     }
-  }, [displayedText, isTyping, currentQuoteIndex]);
+  }, [reducedMotion, displayedText, isTyping, currentQuoteIndex]);
 
   // Cursor blink effect
   useEffect(() => {
+    if (reducedMotion) return;
     const cursorInterval = setInterval(() => {
       setCursorVisible((prev) => !prev);
     }, 530);
     return () => clearInterval(cursorInterval);
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <>
       <section
         id="creativity"
-        className="relative px-3 sm:px-4 font-sans md:px-[7vw] lg:px-[20vw]"
+        className="route-page"
       >
-        <div className="mx-auto max-w-5xl mt-20 sm:mt-20 pt-6 sm:pt-0">
-          <div className="flex flex-col gap-3 sm:gap-4 lg:grid lg:grid-cols-5">
-            {/* Live Code Typing Card - Replaced Music Card */}
-            <div className="rounded-2xl border border-white/10 bg-gray-900/70 p-4 sm:p-6 lg:p-8 shadow-2xl shadow-purple-500/10 backdrop-blur-md transition-all duration-300 hover:border-emerald-500/50 hover:shadow-[0_0_40px_rgba(16,185,129,0.35)] lg:col-span-5">
+        <SectionHeading title="Creativity" />
+        <div className="grid gap-[var(--grid-gap)]">
+          <div className="flex flex-col gap-[var(--grid-gap)] lg:grid lg:grid-cols-5">
+            {/* Live Code Terminal */}
+            <div className="panel panel-pad interactive-panel lg:col-span-5">
               <div className="h-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0">
                 <div className="flex flex-col sm:flex-row justify-between w-full gap-4 sm:gap-0">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-emerald-500/20 shadow-lg shadow-emerald-500/30 flex-shrink-0">
+                    <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-emerald-500/20  flex-shrink-0">
                       <svg
                         className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400"
                         fill="currentColor"
@@ -97,21 +101,21 @@ const Creativity = () => {
                   </div>
                   
                   {/* Terminal Window */}
-                  <div className="flex-1 sm:ml-6 w-full sm:max-w-md">
+                  <div className="flex-1 sm:ml-6 w-full sm:max-w-md min-w-0">
                     <div className="rounded-lg border border-white/10 bg-gray-950/80 overflow-hidden">
                       {/* Terminal Header */}
                       <div className="flex items-center gap-1.5 px-3 py-2 bg-gray-800/50 border-b border-white/5">
                         <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
                         <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
                         <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
-                        <span className="ml-2 text-[10px] sm:text-xs text-slate-500 font-mono">
+                        <span className="ml-2 text-[10px] sm:text-xs text-slate-400 font-mono">
                           {codingQuotes[currentQuoteIndex].lang}
                         </span>
                       </div>
                       {/* Terminal Body */}
                       <div className="px-3 py-3 sm:py-4 font-mono text-sm sm:text-base">
                         <span className="text-emerald-400">❯ </span>
-                        <span className="text-cyan-300">{displayedText}</span>
+                        <span className="text-purple-300 break-words">{reducedMotion ? codingQuotes[0].text : displayedText}</span>
                         <span className={`inline-block w-2 h-4 sm:h-5 bg-emerald-400 ml-0.5 ${cursorVisible ? 'opacity-100' : 'opacity-0'}`}></span>
                       </div>
                     </div>
@@ -120,16 +124,16 @@ const Creativity = () => {
               </div>
             </div>
             {/* Globe Card */}
-            <div className="rounded-2xl border border-white/10 bg-gray-900/60 p-4 sm:p-6 lg:p-8 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(157,0,255,0.4)] min-h-[350px] sm:min-h-[380px] lg:min-h-0 lg:col-span-2 lg:row-span-3 lg:row-start-2">
+            <div className="panel panel-pad interactive-panel min-h-[350px] sm:min-h-[380px] lg:min-h-0 lg:col-span-2 lg:row-span-3 lg:row-start-2">
               <div className="flex flex-col items-center justify-center h-full">
-                <div className="flex-shrink-0 scale-75 sm:scale-90 lg:scale-100 mx-auto">
+                <div className="flex-shrink-0 scale-75 sm:scale-90 lg:scale-100">
                   <Globe />
                 </div>
                 <div className="mt-6 sm:mt-6 w-full h-20 sm:h-16 flex items-center justify-center text-center" style={{ minHeight: '80px' }}>
-                  <VaporizeTextCycle
+                  {reducedMotion ? <h2 className="card-heading">Cool Design Ideas</h2> : <VaporizeTextCycle
                     texts={["Cool", "Design", "Ideas"]}
                     font={{
-                      fontFamily: "Inter, sans-serif",
+                      fontFamily: "Poppins, sans-serif",
                       fontSize: "50px",
                       fontWeight: 600,
                     }}
@@ -143,23 +147,23 @@ const Creativity = () => {
                     }}
                     direction="left-to-right"
                     alignment="center"
-                    tag="h1"
-                  />
+                    tag="h2"
+                  />}
                 </div>
               </div>
             </div>
-            {/* Empty Card */}
-            <div className="rounded-2xl border border-white/10 bg-gray-900/60 p-4 sm:p-6 lg:p-8 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(157,0,255,0.4)] min-h-[200px] sm:min-h-[280px] lg:min-h-0 flex items-center justify-center overflow-hidden lg:col-span-3 lg:row-span-3 lg:col-start-3 lg:row-start-2">
+            {/* Scroll reveal */}
+            <div className="panel panel-pad interactive-panel min-h-[200px] sm:min-h-[280px] lg:min-h-0 flex items-center justify-center overflow-hidden lg:col-span-3 lg:row-span-3 lg:col-start-3 lg:row-start-2">
               <div className="w-full h-full flex items-center justify-center px-2 sm:px-4">
                 <ScrollReveal
-                  baseOpacity={0}
+                  baseOpacity={0.48}
                   enableBlur={true}
-                  baseRotation={5}
-                  blurStrength={10}
+                  baseRotation={1}
+                  blurStrength={2}
                   containerClassName="creativity-scroll-reveal"
                   textClassName="creativity-scroll-text"
                   rotationEnd="top top"
-                  wordAnimationEnd="top top"
+                  wordAnimationEnd="center 55%"
                 >
                   When does a man die? When he is hit by a bullet? No! When he suffers a disease? No! When he ate a soup made out of a poisonous mushroom? No! A man dies when he is forgotten!
                 </ScrollReveal>
@@ -169,7 +173,7 @@ const Creativity = () => {
         </div>
       </section>
 
-      <div className="mt-10">
+      <div className="creative-cta">
         <CreativityContact />
       </div>
     </>
