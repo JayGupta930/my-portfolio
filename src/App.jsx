@@ -3,9 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from "react-icons/si";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
-import BlurBlob from "./BlurBlob";
-import "./mobile-responsive.css";
-import "./tablet-responsive.css";
+import "./design.css";
 import { scrollToSection } from "./utils/scrollUtils";
 import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
 
@@ -20,6 +18,7 @@ const Education = lazy(() => import("./components/Education/Education"));
 const preloadGithubContribution = () => import("./components/GithubContribution/GithubContribution");
 const GithubContribution = lazy(preloadGithubContribution);
 const LogoLoop = lazy(() => import("./components/LogoLoop"));
+const DeveloperLife = lazy(() => import("./components/DeveloperLife/DeveloperLife"));
 const preloadMagicBento = () => import("./components/MagicBentoWithAuth");
 const MagicBento = lazy(preloadMagicBento);
 
@@ -144,72 +143,57 @@ const LandingPage = () => {
         <HeroSection introRef={sectionRef} />
         <About sectionRef={sectionRef} withPortrait />
       </div>
-      <hr className="border-t-2 border-gray-600 mx-auto max-w-7xl my-8" />
+      <hr className="section-rule" />
       <Suspense fallback={<SectionLoader />}>
         <Skills />
       </Suspense>
-      <hr className="border-t-2 border-gray-600 mx-auto max-w-7xl my-8" />
+      <hr className="section-rule" />
       <Suspense fallback={<SectionLoader />}>
         <Experience />
       </Suspense>
-      <hr className="border-t-2 border-gray-600 mx-auto max-w-7xl my-8" />
+      <hr className="section-rule" />
       <Suspense fallback={<SectionLoader />}>
         <Education />
       </Suspense>
-      <hr className="border-t-2 border-gray-600 mx-auto max-w-7xl my-8" />
+      <hr className="section-rule" />
       <ViewportSection minHeight={500}>
         <GithubContribution />
       </ViewportSection>
-      <hr className="border-t-2 border-gray-600 mx-auto max-w-7xl my-8" />
+      <hr className="section-rule" />
       <Suspense fallback={<SectionLoader />}>
-        <div className="flex items-center"
-          style={{ height: "200px", position: "relative", overflow: "hidden" }}
-        >
-          {/* Basic horizontal loop */}
+        <div className="tech-loop">
           <LogoLoop
             logos={techLogos}
-            speed={120}
+            speed={55}
             direction="left"
-            logoHeight={48}
-            gap={40}
+            logoHeight={36}
+            gap={60}
             hoverSpeed={0}
             scaleOnHover
             fadeOut
+            fadeOutColor="var(--canvas)"
             ariaLabel="Technology partners"
           />
         </div>
       </Suspense>
 
-      {/* <div
-        style={{ height: "500px", position: "relative", overflow: "hidden" }}
-      >
-        <ImageTrail
-          items={[
-            // <img src = "./assets/suffle_logo/characteri.webp"/>,
-            // <img src = "./assets/suffle_logo/characterii.webp"/>
+      <ViewportSection minHeight="90svh">
+        <DeveloperLife />
+      </ViewportSection>
 
-            "https://unsplash.com/photos/person-wearing-a-beanie-and-patterned-shirt-h91Q88TP4Uc",
-            "https://unsplash.com/photos/two-carabiners-connecting-orange-and-black-rope-GZgsM-7MGgU",
-            "https://unsplash.com/photos/a-couple-holds-hands-looking-at-each-other-BQOtgvtLNgY",
-            "https://unsplash.com/photos/two-hands-clinking-champagne-glasses-by-the-sea-n7UIY9pYE3I"
-          ]}
-          variant={1}
-        />
-      </div> */}
-
-      <hr className="border-t-2 border-gray-600 mx-auto max-w-7xl my-8" />
+      <hr className="section-rule" />
       <ViewportSection minHeight={760}>
         <MagicBento
           textAutoHide={true}
-          enableStars={true}
+          enableStars={false}
           enableSpotlight={true}
           enableBorderGlow={true}
-          enableTilt={true}
-          enableMagnetism={true}
+          enableTilt={false}
+          enableMagnetism={false}
           clickEffect={true}
           spotlightRadius={300}
           particleCount={12}
-          glowColor="132, 0, 255"
+          glowColor="157, 120, 245"
         />
       </ViewportSection>
     </>
@@ -218,52 +202,38 @@ const LandingPage = () => {
 
 const SkillsPage = () => (
   <>
-    <Skills />
+    <Skills heading="h1" />
     <Experience />
-  </>
-);
-
-const ProjectsPage = () => (
-  <Suspense fallback={<PageLoader />}>
-    <Project />
-  </Suspense>
-);
-
-const EducationPage = () => (
-  <>
-    <Education />
   </>
 );
 
 const App = () => {
   return (
     <SmoothScroll>
-        <div className="bg-[#050414] min-h-screen w-full">
-          <BlurBlob
-            position={{ top: "35%", left: "20%" }}
-            size={{ width: "30%", height: "40%" }}
-          />
-
-          <div className="relative overflow-x-hidden w-full max-w-full">
-            <Navbar />
-            <ScrollToTop />
+      <div className="site-shell">
+        <div className="site-content">
+          <Navbar />
+          <ScrollToTop />
+          <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<LandingPage />} />
-              <Route path="/about" element={<Suspense fallback={<PageLoader />}><AboutPage /></Suspense>} />
+              <Route path="/about" element={<AboutPage />} />
               <Route path="/skills" element={<SkillsPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/ecommerce" element={<Suspense fallback={<PageLoader />}><ECommerceCaseStudy /></Suspense>} />
-              <Route path="/education" element={<EducationPage />} />
-              <Route path="/creativity" element={<Suspense fallback={<PageLoader />}><Creativity /></Suspense>} />
-              <Route path="/creativity/music" element={<Suspense fallback={<PageLoader />}><Music /></Suspense>} />
-              <Route path="/games" element={<Suspense fallback={<PageLoader />}><GamesPage /></Suspense>} />
-              <Route path="/leaderboard" element={<Suspense fallback={<PageLoader />}><Leaderboard /></Suspense>} />
-              <Route path="/contact" element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
+              <Route path="/projects" element={<Project />} />
+              <Route path="/ecommerce" element={<ECommerceCaseStudy />} />
+              <Route path="/experience" element={<Experience heading="h1" />} />
+              <Route path="/education" element={<Education heading="h1" />} />
+              <Route path="/creativity" element={<Creativity />} />
+              <Route path="/creativity/music" element={<Music />} />
+              <Route path="/games" element={<GamesPage />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<LandingPage />} />
             </Routes>
-            <Footer />
-          </div>
+          </Suspense>
+          <Footer />
         </div>
+      </div>
     </SmoothScroll>
   );
 };
