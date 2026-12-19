@@ -10,33 +10,28 @@ const MOBILE_BREAKPOINT = 768;
 
 const cardData = [
   {
-    color: '#060010',
     title: 'Profile',
     description: 'FSD @ilika.earth | Ex-UI/UX @Solysian Tech Private Limited | Full-Stack Developer (MERN) | React & Next.js Specialist | UI/UX Designer | JLPT N2 Prep (Aiming for Tech Roles in Japan)',
     label: 'Linkedin',
     link: 'https://www.linkedin.com/in/jay-gupta-930/'
   },
   {
-    color: '#060010',
     title: 'X (Twitter)',
     description: 'I specialize in translating ideas into well-crafted digital experiences, using React for dynamic interfaces and UI/UX design to shape smooth user journeys.',
     label: 'X',
     link: 'https://x.com/JayGupta930/'
   },
   {
-    color: '#060010',
     title: 'Fun',
     description: 'I enjoy solving puzzles and playing games like chess and 2048 during my free time to unwind and challenge my mind.',
     label: '2048'
   },
   {
-    color: '#060010',
     title: 'Automation',
     description: 'Streamline workflows',
     label: 'Efficiency'
   },
   {
-    color: '#060010',
     title: 'Instagram',
     description: 'ジェイ',
     label: 'Instagram',
@@ -44,7 +39,6 @@ const cardData = [
     showFollowers: true
   },
   {
-    color: '#060010',
     title: 'GitHub',
     description: 'Building stuff I shouldn\'t be building at 3 AM.\nDesigning like an artist.\n Coding like a machine.\nMERN | React | UI/UX | Controlled madness.',
     label: 'GitHub',
@@ -457,10 +451,9 @@ const GlobalSpotlight = ({
 
 const BentoCardGrid = ({ children, gridRef }) => (
   <div
-    className="bento-section grid gap-2 p-3 max-w-[90rem] select-none relative"
+    className="bento-section select-none relative"
     style={{ 
       fontSize: 'clamp(1rem, 0.9rem + 0.5vw, 1.5rem)',
-      margin: '0 auto'
     }}
     ref={gridRef}
   >
@@ -498,7 +491,7 @@ const MagicBento = ({
 }) => {
   const gridRef = useRef(null);
   const isMobile = useMobileDetection();
-  const shouldDisableAnimations = disableAnimations || isMobile;
+  const shouldDisableAnimations = disableAnimations || isMobile || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [followerCount, setFollowerCount] = useState(null);
 
   useEffect(() => {
@@ -510,7 +503,7 @@ const MagicBento = ({
         if (followers) {
           setFollowerCount(followers.toLocaleString());
         }
-      } catch (error) {
+      } catch {
         console.log('Could not fetch Instagram followers');
         setFollowerCount('View Profile');
       }
@@ -528,8 +521,8 @@ const MagicBento = ({
             --glow-intensity: 0;
             --glow-radius: 200px;
             --glow-color: ${glowColor};
-            --border-color: #392e4e;
-            --background-dark: #060010;
+            --border-color: var(--line);
+            --background-dark: var(--surface);
             --white: hsl(0, 0%, 100%);
             --purple-primary: rgba(132, 0, 255, 1);
             --purple-glow: rgba(132, 0, 255, 0.2);
@@ -633,7 +626,7 @@ const MagicBento = ({
             content: '';
             position: absolute;
             inset: 0;
-            padding: 6px;
+            padding: 1px;
             background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y),
                 rgba(${glowColor}, calc(var(--glow-intensity) * 0.8)) 0%,
                 rgba(${glowColor}, calc(var(--glow-intensity) * 0.4)) 30%,
@@ -653,11 +646,7 @@ const MagicBento = ({
           }
           
           .card--border-glow:hover {
-            border: 1px solid transparent;
-            background: 
-              linear-gradient(#060010, #060010) padding-box,
-              linear-gradient(180deg, #6b21a8 0%, #a855f7 20%, #c084fc 40%, #67e8f9 60%, #22d3ee 80%, #a78bfa 100%) border-box;
-            box-shadow: 0 4px 20px rgba(46, 24, 78, 0.4), 0 0 30px rgba(${glowColor}, 0.2);
+            border-color: var(--line-active);
           }
           
           .particle::before {
@@ -774,6 +763,12 @@ const MagicBento = ({
               transition: transform 0.1s ease;
             }
           }
+          .bento-section { width: var(--content); margin: var(--section-space) auto; }
+          .bento-section .card-responsive { width: 100%; padding: 0; gap: 16px; }
+          .bento-section .card-responsive .card { min-width: 0; }
+          .bento-section .card-responsive .card .card__description { color: var(--body); font-size: 13px; line-height: 1.65; }
+          .bento-section .card-responsive > a { min-width: 0; }
+          .bento-section .card-responsive > a > .card { height: 100%; }
         `}
       </style>
 
@@ -793,7 +788,7 @@ const MagicBento = ({
             const isGameCard = index === 2 || index === 3;
             const GameComponent = isGameCard ? (index === 2 ? Game2048 : TicTacToe) : null;
             const baseClassName = [
-              'card flex flex-col justify-between relative aspect-[4/3] min-h-[200px] w-full max-w-full rounded-[20px] border border-solid font-light overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)]',
+              'card flex flex-col justify-between relative aspect-[4/3] min-h-[200px] w-full max-w-full rounded-[var(--radius)] border border-solid font-light overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)]',
               enableBorderGlow ? 'card--border-glow' : '',
               isGameCard ? 'p-0 game-card' : 'p-5'
             ].filter(Boolean).join(' ');
@@ -874,13 +869,13 @@ const MagicBento = ({
                     </h3>
                     <p
                       className={`card__description text-xs leading-relaxed opacity-90 ${(index === 0 || index === 1 || index === 5) ? '' : textAutoHide ? 'text-clamp-2' : ''}`}
-                      style={(index === 0 || index === 1 || index === 5) ? { display: '-webkit-box', WebkitLineClamp: 6, WebkitBoxOrient: 'vertical', overflow: 'hidden', whiteSpace: 'pre-line' } : {}}
+                      style={(index === 0 || index === 1 || index === 5) ? { whiteSpace: 'pre-line' } : {}}
                     >
                       {card.description}
                     </p>
                     {index === 4 && card.showFollowers && followerCount && (
                       <p className="text-sm font-semibold opacity-80 mt-1">
-                        {followerCount} followers
+                        {followerCount === 'View Profile' ? followerCount : followerCount + ' followers'}
                       </p>
                     )}
                   </div>
@@ -1016,7 +1011,7 @@ const MagicBento = ({
                   <span className="card__label text-base">{card.label}</span>
                   {index === 0 && (
                     <img 
-                      src="https://i.postimg.cc/Mp7vnfZn/1000111857.jpg" 
+                      src="/img/Profile.jpg"
                       alt="Profile" 
                       className="w-14 h-14 rounded-full object-cover border-2 border-purple-500/30 shadow-lg flex-shrink-0"
                     />
@@ -1060,12 +1055,12 @@ const MagicBento = ({
                     {card.title}
                   </h3>
                   <p className={`card__description text-xs leading-relaxed opacity-90 ${(index === 0 || index === 1 || index === 5) ? '' : textAutoHide ? 'text-clamp-2' : ''}`}
-                     style={(index === 0 || index === 1 || index === 5) ? { display: '-webkit-box', WebkitLineClamp: 6, WebkitBoxOrient: 'vertical', overflow: 'hidden', whiteSpace: 'pre-line' } : {}}>
+                     style={(index === 0 || index === 1 || index === 5) ? { whiteSpace: 'pre-line' } : {}}>
                     {card.description}
                   </p>
                   {index === 4 && card.showFollowers && followerCount && (
                     <p className="text-sm font-semibold opacity-80 mt-1">
-                      {followerCount} followers
+                      {followerCount === 'View Profile' ? followerCount : followerCount + ' followers'}
                     </p>
                   )}
                 </div>
