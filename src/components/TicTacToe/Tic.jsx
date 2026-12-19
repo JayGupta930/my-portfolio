@@ -178,14 +178,9 @@ const TicTacToe = ({ embedded = false }) => {
   const disabledCellClass = 'bg-white/5 cursor-not-allowed';
   const xMarkClass = embedded ? 'text-blue-300' : 'text-blue-400';
   const oMarkClass = embedded ? 'text-pink-300' : 'text-pink-400';
-  const legendClass = embedded
-    ? 'flex justify-center gap-2.5 text-[9px] mt-6'
-    : 'flex justify-center gap-6 text-sm';
-  const legendLabelClass = embedded ? 'text-[10px] text-white/70' : 'text-white/70';
-  const legendXClass = embedded ? 'text-2xl font-bold text-blue-300' : 'text-5xl font-bold text-blue-400';
-  const legendOClass = embedded ? 'text-2xl font-bold text-pink-300' : 'text-5xl font-bold text-pink-400';
+  const Title = embedded ? "h2" : "h1";
   const footerClass = embedded
-    ? 'text-center text-white/50 text-[8px] leading-tight'
+    ? 'text-center text-gray-400 text-[11px] leading-normal'
     : 'text-center text-white/50 text-xs';
 
   return (
@@ -193,7 +188,7 @@ const TicTacToe = ({ embedded = false }) => {
       <div className={wrapperClass}>
         {/* Header */}
         <div className={headerClass}>
-          <h1 className={titleClass}>Tic Tac Toe</h1>
+          <Title className={titleClass}>Tic Tac Toe</Title>
           <p className={subtitleClass}>Challenge the Unbeatable AI</p>
         </div>
 
