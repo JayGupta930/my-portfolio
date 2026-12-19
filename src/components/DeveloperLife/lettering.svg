@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 239" fill="none" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Developer Life</title>
+  <defs>
+    <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="0" x2="774">
+      <stop stop-color="#a855f7"/>
+      <stop offset=".5" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#accent)">
+    <path d="M78 13Q81 70 82 141M79 77C56 54 17 66 12 98C5 146 57 139 80 110"/>
+    <path d="M108 96C127 101 179 106 172 83C164 55 118 60 111 94C106 122 141 158 174 122"/>
+    <path d="M199 66Q218 100 234 135Q256 102 267 63"/>
+    <path d="M288 101C310 105 364 99 350 77C334 53 287 71 289 105C290 136 328 149 354 121"/>
+    <path d="M381 12Q388 60 379 144"/>
+    <path d="M415 120C397 88 442 60 472 68C510 79 480 111 453 121C434 128 418 129 415 120Z"/>
+    <path d="M516 66Q517 115 522 193M517 79C545 61 567 52 578 81C596 123 543 132 519 116"/>
+    <path d="M608 99C625 103 685 101 669 76C654 53 608 72 609 103C610 133 646 151 676 118"/>
+    <path d="M702 69Q702 106 708 141M704 86Q742 62 761 76"/>
+  </g>
+  <g stroke="#fff">
+    <path d="M270 111Q275 159 270 211Q299 202 332 201"/>
+    <path d="M352 158Q349 180 354 211M348 133L351 131" />
+    <path d="M395 222C391 192 386 147 398 124Q407 107 428 114M371 159Q393 155 422 156"/>
+    <path d="M434 181C456 185 503 170 486 154C469 137 430 160 435 185C439 210 466 217 496 193"/>
+  </g>
+</svg>
