@@ -1,7 +1,8 @@
+import SectionHeading from "../components/SectionHeading";
 import React, { useState, Suspense, lazy, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { auth } from "../firebase";
-import { signInAnonymously, signOut } from "firebase/auth";
+import { signInAnonymously } from "firebase/auth";
 import { ArrowLeft, HelpCircle, X, Play, Trophy } from "lucide-react";
 import GameLeaderboard from "../components/Leaderboard/GameLeaderboard";
 import { GAMES_CONFIG } from "../config/gamesConfig";
@@ -299,9 +300,9 @@ const GamesPage = () => {
   }, [activeGame]);
 
   return (
-    <div className="min-h-screen bg-[#050414] py-4 sm:py-8 px-2 sm:px-4">
+    <div className="route-page games-page">
       {/* Navigation Bar - Separate Row */}
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-8 mt-12 sm:mt-16 px-2">
+      <div className="flex items-center justify-between gap-2 mb-8">
         {/* Back Button */}
         <button
           onClick={() => {
@@ -312,7 +313,7 @@ const GamesPage = () => {
               navigate(-1);
             }
           }}
-          className="flex items-center gap-2 px-3 md:px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all duration-300"
+          className="btn btn--small btn--outline"
         >
           <ArrowLeft className="w-4 h-4" />
           <span className="text-xs md:text-sm font-medium">{activeGame ? "Back to Games" : "Back"}</span>
@@ -322,8 +323,9 @@ const GamesPage = () => {
         <div className="flex items-center gap-2">
           {/* Leaderboard Button */}
           <button
+            aria-label="Leaderboard"
             onClick={() => activeGame ? setShowLeaderboard(!showLeaderboard) : navigate('/leaderboard')}
-            className="flex items-center gap-2 px-3 md:px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 backdrop-blur-md border border-white/20 text-white hover:opacity-90 transition-all duration-300 shadow-lg shadow-orange-500/25"
+            className="btn btn--small btn--outline"
           >
             <Trophy className="w-4 h-4" />
             <span className="hidden sm:inline text-xs md:text-sm font-medium">Leaderboard</span>
@@ -331,8 +333,9 @@ const GamesPage = () => {
 
           {/* Guide Button */}
           <button
+            aria-label="How to Play"
             onClick={() => setShowGuide(true)}
-            className="flex items-center gap-2 px-3 md:px-4 py-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 backdrop-blur-md border border-white/20 text-white hover:opacity-90 transition-all duration-300 shadow-lg shadow-purple-500/25"
+            className="btn btn--small btn--outline"
           >
             <HelpCircle className="w-4 h-4" />
             <span className="hidden sm:inline text-xs md:text-sm font-medium">How to Play</span>
@@ -343,14 +346,14 @@ const GamesPage = () => {
       {/* Guide Modal */}
       {showGuide && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm">
-          <div className="relative w-full max-w-4xl max-h-[85vh] sm:max-h-[80vh] bg-gradient-to-br from-[#0a0520] to-[#150a30] border border-white/20 rounded-2xl sm:rounded-3xl overflow-hidden">
+          <div className="relative w-full max-w-4xl max-h-[85vh] sm:max-h-[80vh] panel overflow-hidden">
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between p-3 sm:p-6 bg-gradient-to-r from-purple-900/50 to-pink-900/50 backdrop-blur-md border-b border-white/10">
+            <div className="sticky top-0 z-10 flex items-center justify-between p-3 sm:p-6 bg-[var(--raised)] border-b border-white/10">
               <h2 className="text-lg sm:text-2xl font-bold text-white flex items-center gap-2 sm:gap-3">
                 <span className="text-xl sm:text-3xl">📖</span> Game Guide
               </h2>
               <button
-                onClick={() => setShowGuide(false)}
+                aria-label="Close guide" onClick={() => setShowGuide(false)}
                 className="p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
               >
                 <X className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
@@ -358,7 +361,7 @@ const GamesPage = () => {
             </div>
 
             {/* Modal Content */}
-            <div className="p-3 sm:p-6 overflow-y-auto max-h-[calc(85vh-60px)] sm:max-h-[calc(80vh-80px)]">
+            <div data-lenis-prevent className="p-3 sm:p-6 overflow-y-auto max-h-[calc(85vh-60px)] sm:max-h-[calc(80vh-80px)]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 {gameGuides.map((game, index) => (
                   <div
@@ -377,12 +380,12 @@ const GamesPage = () => {
                       </div>
                       
                       <div>
-                        <span className="text-[10px] sm:text-xs font-semibold text-cyan-400 uppercase tracking-wider">How to Play</span>
+                        <span className="text-[10px] sm:text-xs font-semibold text-purple-400 uppercase tracking-wider">How to Play</span>
                         <p className="text-white/70 text-xs sm:text-sm">{game.howToPlay}</p>
                       </div>
                       
                       <div>
-                        <span className="text-[10px] sm:text-xs font-semibold text-yellow-400 uppercase tracking-wider">Pro Tips</span>
+                        <span className="text-[10px] sm:text-xs font-semibold text-purple-400 uppercase tracking-wider">Pro Tips</span>
                         <p className="text-white/60 text-xs sm:text-sm italic">{game.tips}</p>
                       </div>
                     </div>
@@ -396,7 +399,7 @@ const GamesPage = () => {
 
       {/* Active Game View */}
       {activeGame && ActiveGameComponent && (
-        <div className="px-2 sm:px-4">
+        <div className="-mx-3 sm:mx-0">
           <div className={`mx-auto ${showLeaderboard ? 'max-w-7xl' : 'max-w-4xl'}`}>
             {/* Game Header */}
             <div className="text-center mb-3 sm:mb-6">
@@ -409,8 +412,7 @@ const GamesPage = () => {
             <div className={`flex ${showLeaderboard ? 'gap-4' : ''} items-start flex-col lg:flex-row`}>
               {/* Game Container */}
               <div className={`relative group ${showLeaderboard ? 'lg:flex-1' : ''} w-full`}>
-                <div className={`absolute -inset-1 bg-gradient-to-r ${activeGameInfo?.gradient} rounded-2xl sm:rounded-3xl blur opacity-30`}></div>
-                <div className="relative bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-6 h-[calc(100vh-180px)] sm:h-[calc(100vh-200px)] md:h-[650px] min-h-[400px] max-h-[700px] overflow-hidden">
+                <div className="relative panel p-1 sm:p-4 md:p-6 h-[calc(100vh-180px)] sm:h-[calc(100vh-200px)] md:h-[650px] min-h-[400px] max-h-[700px] overflow-hidden">
                   <Suspense fallback={<GameLoader />}>
                     <ActiveGameComponent embedded={true} />
                   </Suspense>
@@ -450,39 +452,23 @@ const GamesPage = () => {
       {/* Game Selection View */}
       {!activeGame && (
         <>
-          {/* Header */}
-          <div className="text-center mb-6 sm:mb-8 px-2">
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-2 sm:mb-4">
-              🎮 Game Zone
-            </h1>
-            <p className="text-white/60 text-sm sm:text-lg">
-              Select a game to play! <span className="text-purple-400 cursor-pointer hover:underline" onClick={() => setShowGuide(true)}>Need help?</span>
-            </p>
-          </div>
-
-          {/* Games Selection Grid */}
-          <div className="games-grid-mobile max-w-6xl mx-auto flex flex-wrap justify-center gap-3 sm:gap-4 px-4 sm:px-6">
-            {displayedGamesList.map((game) => (
-              <button
-                key={game.id}
-                onClick={() => setActiveGame(game.id)}
-                className="game-card-mobile relative group cursor-pointer w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.67rem)] md:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.84rem)]"
-              >
-                <div className={`absolute -inset-0.5 sm:-inset-1 bg-gradient-to-r ${game.gradient} rounded-xl sm:rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-300`}></div>
-                <div className="relative bg-black/50 backdrop-blur-xl border border-white/10 rounded-xl sm:rounded-2xl p-4 sm:p-4 h-full flex flex-col items-center justify-center gap-2 sm:gap-3 hover:bg-white/5 transition-all duration-300 group-hover:scale-[1.02] min-h-[110px] sm:min-h-[120px]">
-                  <span className="text-3xl sm:text-4xl md:text-5xl">{game.emoji}</span>
-                  <span className="text-white font-medium text-xs sm:text-sm text-center leading-tight">{game.name}</span>
-                  <div className={`absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r ${game.gradient} flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
-                    <Play className="w-3 h-3 sm:w-4 sm:h-4 text-white fill-white" />
-                  </div>
-                </div>
+          <SectionHeading title="🎮 Game Zone">
+            Select a game to play! <button className="text-purple-400 hover:underline" onClick={() => setShowGuide(true)}>Need help?</button>
+          </SectionHeading>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+            {displayedGamesList.map(game => (
+              <button key={game.id} onClick={() => setActiveGame(game.id)}
+                className="panel interactive-panel relative group min-h-32 flex flex-col items-center justify-center gap-3 p-4">
+                <span className="text-4xl" aria-hidden="true">{game.emoji}</span>
+                <span className="font-medium text-sm">{game.name}</span>
+                <Play className="absolute top-3 right-3 w-4 h-4 text-purple-400 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
               </button>
             ))}
           </div>
 
           {/* Footer Note */}
           <div className="max-w-7xl mx-auto mt-8 sm:mt-12 text-center px-2">
-            <p className="text-white/40 text-xs sm:text-sm">
+            <p className="text-gray-400 text-xs sm:text-sm">
               Click on any game to start playing • Click <span className="text-purple-400">"How to Play"</span> for instructions
             </p>
           </div>
