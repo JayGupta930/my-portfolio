@@ -1,3 +1,5 @@
+import ProjectImage from "../components/Projects/ProjectImage";
+import "../components/Projects/Projects.css";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -189,10 +191,10 @@ function ProjectPreview({ project, index }) {
           <a
             href={screenshot}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label={`Open ${project.name} ${view.toLowerCase()} screenshot at full size`}
           >
-            <img
+            <ProjectImage
               src={screenshot}
               alt={`${project.name} ${view.toLowerCase()} screenshot supplied by the project owner`}
               loading="lazy"
@@ -225,7 +227,7 @@ function ProjectPreview({ project, index }) {
         <p>{project.context}</p>
         <p className="ec-note">{project.note}</p>
         <p className="ec-preview-caption">
-          Visible in the supplied screenshots:
+          Project focus:
         </p>
         <ul>
           {project.capabilities.map((item) => (
@@ -237,11 +239,11 @@ function ProjectPreview({ project, index }) {
             <a href={project.caseStudyUrl}>View Case Study ↗</a>
           )}
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
               Live Demo ↗
             </a>
           )}
-          <a href={screenshot} target="_blank" rel="noreferrer">
+          <a href={screenshot} target="_blank" rel="noopener noreferrer">
             View full-size preview ↗
           </a>
         </div>
@@ -712,7 +714,7 @@ export default function ECommerceCaseStudy() {
             <span>Different Solutions.</span>
           </>
         }
-        intro="The concept above explains the possibilities. These separate projects show my actual storefront work."
+        intro="The concept above explains the possibilities. These projects showcase my live storefront and e-commerce concepts."
       >
         <ProjectShowcase />
       </IllustratedSection>
