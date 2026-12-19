@@ -22,15 +22,17 @@ const SmoothScroll = ({ children }) => {
     });
 
     // RAF loop
+    let frame;
     function raf(time) {
       lenisRef.current?.raf(time);
-      requestAnimationFrame(raf);
+      frame = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
 
     // Cleanup
     return () => {
+      cancelAnimationFrame(frame);
       lenisRef.current?.destroy();
       lenisRef.current = null;
     };
