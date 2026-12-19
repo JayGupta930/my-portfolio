@@ -1,4 +1,4 @@
-.hero3d-story { position: relative; isolation: isolate; background: #000; }
+.hero3d-story { position: relative; isolation: isolate; clip-path: inset(0); background: var(--canvas); }
 
 .cinematic-hero {
   position: relative;
@@ -13,17 +13,13 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: #050506;
+  background: var(--canvas);
 }
 
 .hero3d-studio {
   position: absolute;
   inset: 0;
-  /* Stationary studio light picks up the photograph's charcoal and chrome. */
-  background:
-    radial-gradient(ellipse at 53% 35%, #82766a30 0%, transparent 42%),
-    radial-gradient(ellipse at 52% 78%, #a4a8b51a 0%, transparent 38%),
-    linear-gradient(115deg, #060608 5%, #141416 48%, #08080a 90%);
+  background: radial-gradient(ellipse 50% 76% at 50% 44%, #343040, #151521 54%, var(--canvas));
 }
 
 .hero3d-video {
@@ -46,7 +42,7 @@
   min-height: 600px;
   overflow: hidden;
   z-index: 2;
-  background: linear-gradient(to bottom, transparent 0%, transparent 60%, #020714 100%);
+  background: linear-gradient(to bottom, transparent 0%, transparent 64%, var(--canvas) 100%);
 }
 
 .hero3d-traveller {
@@ -60,17 +56,12 @@
   pointer-events: none;
 }
 
-.hero3d-atmosphere {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom right, #0a102599, transparent, #1a0331b3);
-  mix-blend-mode: multiply;
-}
+/* GSAP's pin spacer covers the hero, so it must not intercept its controls. */
+.cinematic-hero > .pin-spacer { pointer-events: none; }
 
 .hero3d-visual {
   position: absolute;
-  inset: 84px 28% 54px 30%;
+  inset: 88px 29% 50px;
   pointer-events: none;
   transform-style: preserve-3d;
 }
@@ -101,65 +92,80 @@
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 
-.hero3d-copy { position: absolute; z-index: 2; }
-.hero3d-copy--left { top: 122px; left: 5%; width: 25%; max-width: 320px; }
-.hero3d-copy--right { right: 5%; bottom: 100px; width: 24%; max-width: 350px; text-align: right; }
-.hero3d-copy p { text-wrap: pretty; }
-.hero3d-copy h2 { text-wrap: balance; }
-.hero3d-quote-trigger { position: absolute; top: 20%; right: 0; z-index: 3; writing-mode: vertical-rl; }
-
+.hero3d-story { --edge: max(var(--gutter), (100% - 1440px) / 2); }
+.hero3d-copy, .hero3d-intro > div { position: absolute; z-index: 2; width: min(26vw, 404px); }
+.hero3d-copy--left, .intro-name { top: max(124px, 21%); left: var(--edge); }
+.hero3d-copy--right, .intro-journey { right: var(--edge); bottom: max(70px, 14%); text-align: right; }
+.hero3d-story :is(h1,h2) {
+  font-size: clamp(32px, 2.75vw, 44px); font-weight: 500; line-height: 1.16;
+  letter-spacing: -.045em; margin-block: 16px; text-wrap: balance;
+}
+.hero3d-story h1 { font-size: clamp(40px, 3.65vw, 58px); font-weight: 600; }
+.hero3d-story .lead { font-size: clamp(14px, 1.12vw, 17px); }
+.hero3d-story .eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+.hero3d-story .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+.hero3d-copy--right .eyebrow, .intro-journey .eyebrow { flex-direction: row-reverse; }
+.hero3d-quote-trigger {
+  position: absolute; top: 21%; right: 0; z-index: 3; writing-mode: vertical-rl;
+  transform: rotate(180deg); padding: 20px 12px; font-weight: 500; font-size: 10px;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--accent);
+  border: 1px solid var(--line); border-left: 0; border-radius: 0 12px 12px 0;
+  background: var(--surface); transition: background var(--ease), color var(--ease);
+}
+.hero3d-quote-trigger:hover { background: var(--raised); color: white; }
 .hero3d-scroll-cue {
   position: absolute;
   z-index: 2;
-  inset: auto 5% 30px;
+  inset: auto var(--edge) 36px;
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #ffffff80;
-  font-size: 9px;
+  color: var(--muted);
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.25em;
   text-transform: uppercase;
 }
 .hero3d-scroll-cue svg { flex: 0 0 auto; }
 .hero3d-progress { height: 1px; width: 72px; background: #ffffff20; overflow: hidden; }
-.hero3d-progress span { display: block; width: 100%; height: 100%; background: #ffffffa0; transform: scaleX(0); transform-origin: left; }
+.hero3d-progress span { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .cinematic-hero a:focus-visible, .cinematic-hero button:focus-visible { outline: 2px solid white; outline-offset: 6px; }
 
-.hero3d-dialog { border: 1px solid #ffffff30; border-radius: 24px; background: #111; color: white; padding: 44px; margin: auto; max-width: min(500px, calc(100vw - 40px)); text-align: center; }
-.hero3d-dialog::backdrop { background: #000b; backdrop-filter: blur(8px); }
-
-.hero3d-intro { z-index: 2; background: linear-gradient(#020714c9, #050414); }
-@media (min-width: 1200px) and (min-height: 600px) {
-  .hero3d-intro > div:first-child { left: 5%; width: 24%; padding-inline: 0; }
-  .hero3d-intro > div:last-child { right: 5%; width: 25%; max-width: 350px; padding-inline: 0; }
-  .hero3d-intro > div:last-child h2 { font-size: clamp(26px, 2.5vw, 36px); }
-  .hero3d-intro > div:last-child p:not(:first-child) { font-size: 14px; line-height: 1.7; }
-  .hero3d-intro > div:last-child a { font-size: 11px; padding-inline: 14px; }
+.hero3d-dialog {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--ink); padding: clamp(24px, 4vw, 44px); margin: auto;
+  width: min(500px, 100vw - 40px); text-align: center; box-shadow: var(--shadow);
 }
-
-@media (max-width: 1199px) and (min-width: 1024px) {
-  .hero3d-copy--left { left: 4%; width: 25%; }
-  .hero3d-copy--right { right: 5%; width: 24%; }
-  .hero3d-copy h2 { font-size: 28px; }
-  .hero3d-copy p:not(:first-child) { font-size: 13px; line-height: 1.65; }
-  .hero3d-copy a { padding-inline: 12px; font-size: 11px; }
+.hero3d-dialog::backdrop { background: #03030bd9; }
+.hero3d-intro {
+  position: relative; min-height: max(100svh, 650px); z-index: 2;
+  background: linear-gradient(#080812bc, var(--canvas));
 }
+.intro-role, .intro-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.intro-actions { margin-top: 24px; justify-content: flex-end; gap: 10px; }
 
 @media (max-width: 1199px), (max-height: 599px) {
-  .hero3d-stage { height: auto; min-height: 100svh; padding: 112px 28px 52px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
-  .hero3d-copy { position: relative; inset: auto; width: 100%; max-width: 460px; text-align: center; }
-  .hero3d-copy--left { order: 0; padding-inline: 10px; }
-  .hero3d-visual { position: relative; inset: auto; order: 1; width: min(100%, 420px); height: auto; aspect-ratio: 2 / 3; flex-shrink: 0; }
-  .hero3d-traveller { position: relative; inset: auto; height: auto; min-height: 0; padding: 28px; display: flex; justify-content: center; }
-  .hero3d-stage { justify-content: center; }
+  .cinematic-hero, .hero3d-intro {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 24px; padding: calc(var(--nav-height) + 44px) var(--gutter) 56px;
+  }
+  .hero3d-stage { display: contents; }
+  .hero3d-backdrop[data-video-active='true'] .hero3d-video { opacity: calc(var(--video-opacity, 1) * .32); }
+  .hero3d-copy, .hero3d-intro > div { position: relative; inset: auto; width: min(100%, 570px); text-align: center; }
+  .hero3d-copy--left { order: 0; }
   .hero3d-copy--right { order: 2; }
-  .hero3d-copy--right .hero3d-cta { justify-content: center; }
-  .hero3d-quote-trigger { top: 155px; padding: 12px 7px; font-size: 8px; }
+  .hero3d-story :is(h1,h2) { font-size: clamp(28px, 5vw, 40px); margin-block: 12px; }
+  .hero3d-story h1 { font-size: clamp(32px, 6.5vw, 52px); }
+  .hero3d-story .eyebrow::before { display: none; }
+  .hero3d-traveller { position: relative; inset: auto; order: 1; height: auto; min-height: 0; display: flex; justify-content: center; }
+  .hero3d-visual { position: relative; inset: auto; width: min(86%, 340px, 35svh); aspect-ratio: 2 / 3; }
+  .hero3d-quote-trigger { top: 39%; font-size: 9px; padding: 14px 9px; }
+  .hero3d-intro { min-height: 0; padding-block: var(--section-space); gap: 44px; }
+  .intro-role, .intro-actions, .hero3d-copy .hero3d-cta { justify-content: center; }
   .hero3d-scroll-cue { display: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .hero3d-scroll-cue { display: none; }
-  .cinematic-hero *, .cinematic-hero *::before { transition: none !important; }
+  .hero3d-intro { min-height: auto; padding: var(--section-space) var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 40px; }
+  .hero3d-intro > div { position: relative; inset: auto; }
 }
