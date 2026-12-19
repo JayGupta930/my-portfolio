@@ -1,5 +1,5 @@
-import React, { useState, useEffect, memo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, memo } from "react";
+import { Link } from "react-router-dom";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 
 const WallClock = () => {
@@ -21,7 +21,7 @@ const WallClock = () => {
   const secondDeg = seconds * 6;
 
   return (
-    <div className="relative w-24 h-24 rounded-full border-2 border-gray-700 bg-[#0A0A0A] flex items-center justify-center flex-shrink-0">
+    <div className="relative w-24 h-24 rounded-full border border-white/20 bg-[var(--raised)] flex items-center justify-center flex-shrink-0">
       {/* Clock face markers */}
       {[...Array(12)].map((_, i) => (
         <div
@@ -50,23 +50,22 @@ const WallClock = () => {
       />
       {/* Second hand */}
       <div
-        className="absolute w-[1px] h-9 bg-[#8245ec] rounded-full origin-bottom"
+        className="absolute w-[1px] h-9 bg-[var(--accent)] rounded-full origin-bottom"
         style={{
           transform: `rotate(${secondDeg}deg)`,
           bottom: '50%',
         }}
       />
       {/* Center dot */}
-      <div className="absolute w-2 h-2 bg-[#8245ec] rounded-full" />
+      <div className="absolute w-2 h-2 bg-[var(--accent)] rounded-full" />
     </div>
   );
 };
 
 const Footer = () => {
-  const navigate = useNavigate();
 
   const quickLinks = [
-    { name: "About", path: "/" },
+    { name: "About", path: "/about" },
     { name: "Skills", path: "/skills" },
     { name: "Projects", path: "/projects" },
     { name: "E-commerce", path: "/ecommerce" },
@@ -82,77 +81,29 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative z-10 w-full bg-[#0A0A0A] text-white border-t border-white/5">
-      {/* Main Footer Content */}
-      <div className="px-6 sm:px-12 lg:px-24 py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="site-footer-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
-            
-            {/* Brand Area */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="relative inline-block">
-                <h2 
-                  className="text-3xl sm:text-4xl font-bold tracking-tight text-white"
-                  style={{
-                    textShadow: '0 0 40px rgba(255, 255, 255, 0.15), 0 0 80px rgba(255, 255, 255, 0.05)'
-                  }}
-                >
-                  Jay Gupta
-                </h2>
-                <div 
-                  className="absolute -inset-4 -z-10 rounded-2xl opacity-50"
-                  style={{
-                    boxShadow: '0 0 60px rgba(255, 255, 255, 0.08)'
-                  }}
-                />
-              </div>
-              <p className="text-gray-400 text-base sm:text-lg font-light max-w-sm leading-relaxed">
-                Crafting digital experiences that blend innovation with elegance.
-              </p>
+    <footer className="site-footer">
+      <div className="site-footer-grid">
+        <div>
+          <h2>Jay Gupta</h2>
+          <p>Crafting digital experiences that blend innovation with elegance.</p>
+        </div>
+        <div>
+          <h3 className="eyebrow">Quick Links</h3>
+          <div className="footer-links">
+            {quickLinks.map(item => <Link key={item.path} to={item.path}>{item.name}</Link>)}
+          </div>
+        </div>
+        <div>
+          <h3 className="eyebrow">Connect</h3>
+          <div className="footer-connect">
+            <div className="flex gap-2">
+              {socialLinks.map(item => (
+                <a key={item.link} href={item.link} target="_blank" rel="noopener noreferrer" aria-label={item.label}>
+                  {item.icon}
+                </a>
+              ))}
             </div>
-
-            {/* Quick Links */}
-            <div className="lg:col-span-4">
-              <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-6">
-                Quick Links
-              </h3>
-              <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-                {quickLinks.map((item, index) => (
-                  <button
-                    key={index}
-                    onClick={() => navigate(item.path)}
-                    className="text-left text-gray-300 hover:text-[#8245ec] text-sm sm:text-base font-medium transition-all duration-300 ease-out hover:translate-x-1 cursor-pointer"
-                  >
-                    {item.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Social Section */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-6">
-                Connect
-              </h3>
-              <div className="flex items-center justify-between gap-4 max-w-sm">
-                <div className="flex gap-4">
-                  {socialLinks.map((item, index) => (
-                    <a
-                      key={index}
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.label}
-                      className="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center text-gray-400 hover:text-[#8245ec] hover:border-[#8245ec] transition-all duration-300 ease-out hover:scale-110 hover:rotate-6 cursor-pointer"
-                    >
-                      {item.icon}
-                    </a>
-                  ))}
-                </div>
-                <WallClock />
-              </div>
-            </div>
-
+            <WallClock />
           </div>
         </div>
       </div>
