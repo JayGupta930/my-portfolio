@@ -1,0 +1,15 @@
+.skill-categories { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--grid-gap); }
+.skill-list { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-list li {
+  display: flex; gap: 10px; align-items: center; padding: 10px 14px;
+  background: var(--raised); color: var(--body); border-radius: var(--control-radius);
+  font-size: 14px; font-weight: 500;
+}
+.skill-list img { width: 24px; height: 24px; object-fit: contain; }
+.skill-mono img { filter: brightness(0) invert(1); }
+@media (max-width: 800px) { .skill-categories { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .skill-list { gap: 8px; margin-top: 16px; }
+  .skill-list li { padding: 8px 10px; font-size: 13px; gap: 7px; }
+  .skill-list img { width: 20px; height: 20px; }
+}

@@ -1,0 +1,82 @@
+/* Shared portfolio primitives. Interactive demos own their game and data colors. */
+:root {
+  color-scheme: dark;
+  --canvas: #080812;
+  --surface: #11111f;
+  --raised: #191929;
+  --ink: #f7f6fc;
+  --body: #c4c3d4;
+  --muted: #a4a3bb;
+  --accent: #bba1ff;
+  --action: #7541dc;
+  --action-hover: #6734cb;
+  --tint: #ae8aff16;
+  --line: #ffffff1c;
+  --line-active: #b99aff78;
+  --radius: 18px;
+  --control-radius: 10px;
+  --shadow: 0 16px 48px #0004;
+  --ease: 180ms ease-out;
+  --gutter: clamp(20px, 6vw, 96px);
+  --content: min(1160px, 100% - 2 * var(--gutter));
+  --section-space: clamp(56px, 7vw, 104px);
+  --grid-gap: clamp(16px, 2vw, 24px);
+  --nav-height: 76px;
+  --heading: clamp(2rem, 4vw, 3.25rem);
+  --card-heading: clamp(1.16rem, 2vw, 1.4rem);
+  --copy: clamp(.9375rem, 1.2vw, 1.0625rem);
+}
+html { background: var(--canvas); }
+html:not(:has(.ec-page)) { scroll-padding-top: calc(var(--nav-height) + 16px); }
+body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: #60409e; color: white; }
+button:not(:disabled), select { cursor: pointer; }
+:where(a, button, select, input, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-shell { min-height: 100svh; background: var(--canvas); }
+.site-content { position: relative; overflow-x: clip; }
+.portfolio-section, .route-page, .section-rule, .tech-loop {
+  width: var(--content);
+  margin-inline: auto;
+}
+.portfolio-section, .route-page { padding-block: var(--section-space); }
+.site-nav + .portfolio-section, .route-page { padding-top: calc(var(--nav-height) + var(--section-space) * .7); }
+.section-rule, .portfolio-section + .portfolio-section { border-top: 1px solid var(--line); }
+.tech-loop { position: relative; display: flex; align-items: center; height: clamp(100px, 12vw, 156px); overflow: hidden; color: var(--body); }
+.section-heading { margin: 0 auto clamp(28px, 4vw, 48px); text-align: center; }
+.section-heading :is(h1,h2), .display-title {
+  color: var(--ink);
+  font-size: var(--heading);
+  font-weight: 600;
+  letter-spacing: -.047em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.section-heading :is(h1,h2)::after { content: "."; color: var(--accent); }
+.section-heading p, .lead { font-size: var(--copy); line-height: 1.7; color: var(--body); max-width: 65ch; text-wrap: pretty; }
+.section-heading p { margin: 16px auto 0; text-wrap: balance; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.panel-pad { padding: clamp(20px, 3vw, 36px); }
+.interactive-panel { transition: border-color var(--ease), background-color var(--ease); }
+.interactive-panel:is(:hover,:focus-within) { border-color: var(--line-active); background-color: #151525; }
+.card-heading { color: var(--ink); font-size: var(--card-heading); font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
+.tag { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid #bb9aff29; border-radius: 999px; background: var(--tint); color: #d5c4ff; font-size: 12px; line-height: 1.45; }
+.btn, .ec-page .ec-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 46px; padding: 11px 21px; border-radius: 999px;
+  background: var(--action); color: white; border: 1px solid transparent;
+  font-size: 14px; line-height: 1.5; font-weight: 500;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+.btn:hover, .ec-page .ec-button:hover { background: var(--action-hover); transform: none; }
+.btn--outline, .ec-page .ec-button-outline { background: #ffffff06; border-color: #ffffff35; color: var(--ink); }
+.btn--outline:hover, .ec-page .ec-button-outline:hover { background: var(--tint); border-color: var(--line-active); }
+.btn--small { min-height: 40px; padding: 8px 14px; font-size: 13px; gap: 7px; }
+.btn:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 767px) {
+  :root { --nav-height: 64px; }
+  input, textarea, select { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
