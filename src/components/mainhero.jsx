@@ -29,7 +29,7 @@ const HeroSection = ({ introRef }) => {
     let revealComplete = false;
     let revealEnd = Infinity;
 
-    const shouldPlay = () => !disposed && revealComplete
+    const shouldPlay = () => !disposed && state.active && revealComplete
       && window.scrollY >= revealEnd - 1 && !document.hidden;
 
     const syncVideo = () => {
@@ -74,6 +74,7 @@ const HeroSection = ({ introRef }) => {
     const observer = new IntersectionObserver(([entry]) => {
       state.active = entry.isIntersecting;
       if (state.active) state.requestFrame?.();
+      syncVideo();
     });
     observer.observe(section.current.parentElement);
 
@@ -112,7 +113,7 @@ const HeroSection = ({ introRef }) => {
       timeline.to('.hero3d-copy--left', { x: -16, y: -20, duration: 1 }, 0);
       timeline.to('.hero3d-copy--right', { x: 12, y: 16, duration: 1 }, 0);
       timeline.to('.hero3d-progress span', { scaleX: 1, duration: 1 }, 0);
-      timeline.fromTo('.hero3d-visual', { xPercent: 7, scale: 0.78 }, { xPercent: 0, scale: 1, duration: 0.9 }, 0);
+      timeline.fromTo('.hero3d-visual', { xPercent: 0, scale: 0.93 }, { xPercent: 0, scale: 1, duration: 0.9 }, 0);
       if (!modelReady) {
         // A generated rear photograph and the original front form a two-sided image.
         timeline.fromTo('.hero3d-portrait', { rotationY: 180 }, { rotationY: 0, duration: 0.9 }, 0);
@@ -130,9 +131,9 @@ const HeroSection = ({ introRef }) => {
         ease: 'none',
         onUpdate() { updateReveal(this); },
         scrollTrigger: {
-          trigger: traveller.current,
-          start: 'top 90%',
-          end: 'center 55%',
+          trigger: section.current,
+          start: 'top top',
+          end: () => '+=' + Math.max(140, traveller.current.offsetHeight * 0.42),
           scrub: 0.65,
           invalidateOnRefresh: true,
           onRefresh: ({ animation }) => updateReveal(animation),
@@ -142,19 +143,7 @@ const HeroSection = ({ introRef }) => {
     }, section);
 
     media.add('(prefers-reduced-motion: reduce)', () => {
-      const updateStaticReveal = (scroll) => {
-        revealEnd = scroll.end;
-        revealComplete = scroll.progress >= 0.999;
-        syncVideo();
-      };
-      ScrollTrigger.create({
-        trigger: section.current,
-        start: 'top top',
-        endTrigger: introRef.current,
-        end: 'bottom bottom',
-        onUpdate: updateStaticReveal,
-        onRefresh: updateStaticReveal,
-      });
+      resetReveal();
       return resetReveal;
     }, section);
 
@@ -172,9 +161,16 @@ const HeroSection = ({ introRef }) => {
     };
   }, [modelReady, introRef]);
 
+  const nextQuote = () => {
+    setCurrentQuote(previous => {
+      const options = motivationalQuotes.filter(quote => quote !== previous);
+      return options[Math.floor(Math.random() * options.length)] ?? previous;
+    });
+  };
+
   const showQuote = () => {
-    setCurrentQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
-    dialog.current.showModal();
+    nextQuote();
+    dialog.current?.showModal();
   };
 
   return (
@@ -186,25 +182,24 @@ const HeroSection = ({ introRef }) => {
         </video>
       </div>
       <div className="hero3d-stage">
-        <div className="hero3d-atmosphere" aria-hidden="true" />
         <div className="hero3d-copy hero3d-copy--left">
-          <p className="text-xs font-semibold tracking-[0.3em] uppercase text-white text-opacity-70">Creative pulse</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-white leading-tight">Stories spark lasting momentum</h2>
-          <p className="mt-3 text-sm sm:text-base text-white text-opacity-80 leading-6">I craft immersive digital narratives that help daring ideas take flight.</p>
+          <p className="eyebrow">Creative pulse</p>
+          <h1>Stories spark lasting momentum</h1>
+          <p className="lead">I craft immersive digital narratives that help daring ideas take flight.</p>
         </div>
 
         <div className="hero3d-copy hero3d-copy--right">
-          <p className="text-xs font-semibold tracking-[0.35em] uppercase text-white text-opacity-70">Vision in motion</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-white leading-tight">Where curiosity fuels crafted experiences</h2>
-          <p className="mt-3 text-sm sm:text-base text-white text-opacity-80 leading-6">Dive into interactive experiments that showcase the playful heart of my craft.</p>
+          <p className="eyebrow">Vision in motion</p>
+          <h2>Where curiosity fuels crafted experiences</h2>
+          <p className="lead">Dive into interactive experiments that showcase the playful heart of my craft.</p>
           <div className="hero3d-cta mt-6 inline-flex justify-end w-full">
-            <Link to="/creativity" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2 text-sm font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:bg-white hover:text-black hover:border-white">
+            <Link to="/creativity" className="btn btn--outline">
               Explore Creativity <span aria-hidden="true" className="text-lg leading-none">→</span>
             </Link>
           </div>
         </div>
 
-        <button type="button" onClick={showQuote} className="hero3d-quote-trigger px-3 py-5 bg-[#999193] text-white uppercase tracking-[0.28em] text-[11px] font-semibold rotate-180 origin-center shadow-lg transition-colors duration-300 hover:bg-[#ff476d]" aria-label="Show motivational quote">
+        <button type="button" onClick={showQuote} className="hero3d-quote-trigger" aria-label="Show motivational quote">
           Code spark of the day
         </button>
 
@@ -220,9 +215,12 @@ const HeroSection = ({ introRef }) => {
       </div>
 
       <dialog ref={dialog} className="hero3d-dialog" aria-labelledby="hero-quote-title" data-lenis-prevent onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }}>
-        <p id="hero-quote-title" className="text-xs uppercase tracking-[0.4em] text-white/60">Stay curious</p>
-        <p className="mt-6 font-serif text-3xl leading-[1.35]">{currentQuote}</p>
-        <button type="button" autoFocus onClick={() => dialog.current.close()} className="mt-10 inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-white transition-colors duration-300 hover:bg-white hover:text-black">Close</button>
+        <p id="hero-quote-title" className="eyebrow">Stay curious</p>
+        <p className="mt-6 text-2xl leading-[1.35]" aria-live="polite">{currentQuote}</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <button type="button" autoFocus onClick={nextQuote} className="btn">Another spark</button>
+          <button type="button" onClick={() => dialog.current.close()} className="btn btn--outline">Close</button>
+        </div>
       </dialog>
     </section>
   );
