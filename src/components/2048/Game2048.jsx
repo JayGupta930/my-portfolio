@@ -487,6 +487,7 @@ const Game2048 = ({ embedded = false }) => {
   const overlayTitleClass = embedded ? 'text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-white' : 'text-4xl font-bold mb-4';
   const overlayScoreClass = embedded ? 'text-base sm:text-lg mb-1 sm:mb-2 text-white' : 'text-2xl text-gray-700 mb-2';
   const overlayBestClass = embedded ? 'text-xs sm:text-sm mb-3 sm:mb-4 text-white/80' : 'text-lg text-gray-600 mb-6';
+  const Title = embedded ? "h2" : "h1";
   const overlayButtonClass = embedded
     ? 'bg-orange-500 text-white px-4 sm:px-5 py-1.5 sm:py-2 rounded-lg font-semibold hover:bg-orange-600 transition-colors text-xs sm:text-sm'
     : 'bg-orange-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors';
@@ -501,7 +502,7 @@ const Game2048 = ({ embedded = false }) => {
           <button
             onClick={handleStartGame}
             onTouchEnd={(e) => { e.stopPropagation(); handleStartGame(); }}
-            className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-semibold hover:from-orange-600 hover:to-amber-600 transition-all shadow-lg flex items-center gap-2 text-sm sm:text-base"
+            className="btn"
             style={{ touchAction: 'manipulation' }}
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 sm:w-5 sm:h-5">
@@ -527,10 +528,10 @@ const Game2048 = ({ embedded = false }) => {
         </button>
       )}
 
-      <div className={panelClass}>
+      <div className={panelClass} inert={embedded && !isPlaying}>
         {/* Header */}
         <div className={headerClass}>
-          <h1 className={titleClass}>2048</h1>
+          <Title className={titleClass}>2048</Title>
           <p className={subtitleClass}>Join tiles to reach 2048!</p>
         </div>
 
