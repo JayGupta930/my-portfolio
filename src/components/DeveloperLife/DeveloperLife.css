@@ -1,0 +1,157 @@
+.developer-life {
+  --ink: #c084fc;
+  --grid: rgb(167 139 250 / 7%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(24px, 3vw, 54px);
+  min-height: clamp(420px, 76svh, 840px);
+  padding: 0;
+  background:
+    radial-gradient(ellipse 48% 56% at 38% 49%, #8245ec24, transparent),
+    radial-gradient(ellipse 34% 49% at 69% 48%, #22d3ee0d, transparent),
+    var(--canvas);
+  user-select: none;
+}
+
+.developer-life::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 78%);
+}
+
+.developer-life h2 {
+  width: min(62vw, 1240px);
+  transform: rotate(-1deg);
+}
+
+.developer-life h2 img {
+  width: 100%;
+  filter: drop-shadow(0 0 24px #8245ec30);
+}
+
+.developer-life__notes,
+.developer-life__deck,
+.developer-life__surface {
+  position: absolute;
+  inset: 0;
+}
+
+.developer-life__notes {
+  inset: 2.5%;
+  background:
+    linear-gradient(currentColor 0 0) left top,
+    linear-gradient(currentColor 0 0) left bottom,
+    linear-gradient(currentColor 0 0) right top,
+    linear-gradient(currentColor 0 0) right bottom;
+  background-repeat: no-repeat;
+  background-size: 18px 1px;
+  color: rgb(192 132 252 / 50%);
+}
+
+.developer-life__notes::before,
+.developer-life__notes::after {
+  position: absolute;
+  content: "";
+  inset-inline: 0;
+  height: 18px;
+  border-inline: 1px solid;
+}
+
+.developer-life__notes::after { bottom: 0; }
+
+.developer-life__notes span {
+  position: absolute;
+  font-size: clamp(9px, 0.72vw, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.64;
+  rotate: -5deg;
+}
+
+.developer-life__notes span:nth-child(1) { top: 9%; left: 5%; }
+.developer-life__notes span:nth-child(2) { top: 16%; right: 7%; }
+.developer-life__notes span:nth-child(3) { top: 37%; left: 2%; }
+.developer-life__notes span:nth-child(4) { top: 53%; right: 3%; rotate: 4deg; }
+.developer-life__notes span:nth-child(5) { bottom: 26%; left: 7%; }
+.developer-life__notes span:nth-child(6) { bottom: 17%; right: 8%; rotate: 3deg; }
+.developer-life__notes span:nth-child(7) { bottom: 7%; left: 36%; }
+
+.developer-life__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  color: #d1d5db;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.developer-life__hint::before {
+  content: "";
+  width: 0.42em;
+  aspect-ratio: 1;
+  background: var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #a855f7;
+}
+
+.developer-life .hint-touch,
+.developer-life .hint-keyboard { display: none; }
+
+.developer-life__deck {
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.developer-life__deck img {
+  position: absolute;
+  width: clamp(142px, min(16.5vw, 29svh), 310px);
+  height: auto;
+  object-fit: cover;
+  opacity: 0;
+  translate: -50% -50%;
+  border-radius: 6%;
+  box-shadow: 0 0 0 1px #ddd6fe45, 0 12px 30px -6px #000b, 0 0 22px #8245ec38;
+}
+
+.developer-life .developer-life__surface {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23050414' stroke='%23ddd6fe'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23a855f7'/%3E%3Cpath d='M23 16v14m-7-7h14' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E") 8 8, crosshair;
+}
+
+.developer-life__surface:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: -10px;
+}
+
+@media (hover: none) {
+  .developer-life .hint-mouse { display: none; }
+  .developer-life .hint-touch { display: inline; }
+}
+
+.developer-life:has(:focus-visible) .developer-life__hint span { display: none; }
+.developer-life:has(:focus-visible) .developer-life__hint .hint-keyboard { display: inline; }
+
+@media (max-width: 760px) {
+  .developer-life h2 { width: 89vw; }
+  .developer-life__notes { inset: 16px; }
+  .developer-life__notes span:nth-child(3) { top: 29%; }
+  .developer-life__notes span:nth-child(4) { top: 68%; }
+  .developer-life__deck img { width: clamp(120px, 37vw, 192px); }
+}
