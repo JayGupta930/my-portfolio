@@ -1,5 +1,10 @@
 # Portfolio character hero
 
+> The homepage hero now shows `RevealPortrait` (see `mainhero.jsx`) in place of this
+> rotating portrait. `Hero3D.jsx`, `heroConfig.js` and the `jay-seated-*` images are
+> kept, unused, so the earlier hero can be restored. The background film moved too: it
+> now plays behind everything from the Skills section down (see `BackdropFilm`).
+
 The supplied PNG is currently the portrait fallback. It is **not a 3D mesh**:
 perspective movement cannot reveal continuous 3D side geometry. No generated GLB is
 included. The available image-to-3D catalogue listed Meshy but its required

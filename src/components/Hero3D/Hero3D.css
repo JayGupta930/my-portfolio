@@ -1,4 +1,4 @@
-.hero3d-story { position: relative; isolation: isolate; clip-path: inset(0); background: var(--canvas); }
+.hero3d-story { position: relative; isolation: isolate; background: var(--canvas); }
 
 .cinematic-hero {
   position: relative;
@@ -8,41 +8,12 @@
   color: #fff;
 }
 
-.hero3d-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: var(--canvas);
-}
-
-.hero3d-studio {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 50% 76% at 50% 44%, #343040, #151521 54%, var(--canvas));
-}
-
-.hero3d-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% center;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 650ms ease-out, filter 300ms ease-out;
-}
-
-.hero3d-backdrop[data-video-active='true'] .hero3d-video { opacity: var(--video-opacity, 1); }
-
 .hero3d-stage {
   position: relative;
   height: 100svh;
   min-height: 600px;
   overflow: hidden;
   z-index: 2;
-  background: linear-gradient(to bottom, transparent 0%, transparent 64%, var(--canvas) 100%);
 }
 
 .hero3d-traveller {
@@ -61,9 +32,28 @@
 
 .hero3d-visual {
   position: absolute;
-  inset: 88px 29% 50px;
+  inset: 88px 29% 24px;
   pointer-events: none;
-  transform-style: preserve-3d;
+}
+
+/* The portrait's own light, carried on into the page so its picture has no edge. */
+.hero3d-visual::before {
+  content: "";
+  position: absolute;
+  inset: -12% -48% -6%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 34% 40% at 50% 36%, #5b2fc04d, #5b2fc01f 55%, transparent),
+    radial-gradient(ellipse 22% 5% at 49% 85%, #080812d9, transparent),
+    radial-gradient(ellipse 48% 13% at 50% 82%, #4f27b08c, #4f27b033 50%, transparent);
+}
+
+/* Only the portrait itself reacts to the pointer; the copy around it stays clickable. */
+.hero3d-visual .reveal-portrait { --reveal-height: calc(max(100svh, 600px) - 146px); }
+.hero3d-visual .reveal-portrait__frame {
+  pointer-events: auto;
+  /* The cut-out fades by itself; this only softens the spotlight at the frame. */
+  --fade: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 4%, #000 97%, transparent);
 }
 
 .hero3d-portrait,
@@ -103,7 +93,6 @@
 .hero3d-story h1 { font-size: clamp(40px, 3.65vw, 58px); font-weight: 600; }
 .hero3d-story .lead { font-size: clamp(14px, 1.12vw, 17px); }
 .hero3d-story .eyebrow { display: inline-flex; align-items: center; gap: 12px; }
-.hero3d-story .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
 .hero3d-copy--right .eyebrow, .intro-journey .eyebrow { flex-direction: row-reverse; }
 .hero3d-quote-trigger {
   position: absolute; top: 21%; right: 0; z-index: 3; writing-mode: vertical-rl;
@@ -139,7 +128,6 @@
 .hero3d-dialog::backdrop { background: #03030bd9; }
 .hero3d-intro {
   position: relative; min-height: max(100svh, 650px); z-index: 2;
-  background: linear-gradient(#080812bc, var(--canvas));
 }
 .intro-role, .intro-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .intro-actions { margin-top: 24px; justify-content: flex-end; gap: 10px; }
@@ -150,15 +138,14 @@
     gap: 24px; padding: calc(var(--nav-height) + 44px) var(--gutter) 56px;
   }
   .hero3d-stage { display: contents; }
-  .hero3d-backdrop[data-video-active='true'] .hero3d-video { opacity: calc(var(--video-opacity, 1) * .32); }
   .hero3d-copy, .hero3d-intro > div { position: relative; inset: auto; width: min(100%, 570px); text-align: center; }
   .hero3d-copy--left { order: 0; }
   .hero3d-copy--right { order: 2; }
   .hero3d-story :is(h1,h2) { font-size: clamp(28px, 5vw, 40px); margin-block: 12px; }
   .hero3d-story h1 { font-size: clamp(32px, 6.5vw, 52px); }
-  .hero3d-story .eyebrow::before { display: none; }
   .hero3d-traveller { position: relative; inset: auto; order: 1; height: auto; min-height: 0; display: flex; justify-content: center; }
-  .hero3d-visual { position: relative; inset: auto; width: min(86%, 340px, 35svh); aspect-ratio: 2 / 3; }
+  .hero3d-visual { position: relative; inset: auto; width: min(92%, 400px, 44svh); }
+  .hero3d-visual .reveal-portrait { --reveal-height: 100vh; }
   .hero3d-quote-trigger { top: 39%; font-size: 9px; padding: 14px 9px; }
   .hero3d-intro { min-height: 0; padding-block: var(--section-space); gap: 44px; }
   .intro-role, .intro-actions, .hero3d-copy .hero3d-cta { justify-content: center; }
