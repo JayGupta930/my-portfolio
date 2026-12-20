@@ -35,26 +35,22 @@
     })(window, document, "clarity", "script", "tn0fnx998x");
   </script>
   <meta charset="UTF-8" />
-  <!-- Fetch responsive hero images before React starts; match Hero3D's sizes. -->
-  <link rel="preload" as="image" type="image/webp" href="/images/jay-seated-portrait.webp"
-    imagesrcset="/images/jay-seated-portrait-480.webp 480w, /images/jay-seated-portrait-768.webp 768w, /images/jay-seated-portrait.webp 1024w"
-    imagesizes="(max-width: 1199px) min(420px, calc(100vw - 56px)), (max-height: 599px) min(420px, calc(100vw - 56px)), 42vw" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="/images/jay-seated-rear.webp"
-    imagesrcset="/images/jay-seated-rear-480.webp 480w, /images/jay-seated-rear-768.webp 768w, /images/jay-seated-rear.webp 1024w"
-    imagesizes="(max-width: 1199px) min(420px, calc(100vw - 56px)), (max-height: 599px) min(420px, calc(100vw - 56px)), 42vw" fetchpriority="high" />
+  <!-- Fetch the hero portrait before React starts; match the sizes in mainhero.jsx. -->
+  <link rel="preload" as="image" type="image/webp" href="/images/reveal/look-3-mask-1280.webp"
+    imagesrcset="/images/reveal/look-3-mask-1280.webp 1280w, /images/reveal/look-3-mask-2560.webp 2560w"
+    imagesizes="(max-width: 1199px) min(400px, 92vw, 44vh), 56vh" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-  <link rel="icon" type="image/svg+xml" href="./src/assets/profile.jpg" />
+  <link rel="icon" type="image/jpeg" href="/src/assets/profile.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <meta name="title" content="Jay Gupta - Portfolio" />
+  <meta name="title" content="Jay Gupta | MERN Stack Developer &amp; UI/UX Designer" />
   <meta name="description"
-    content="Welcome to my portfolio! I'm Jay Gupta, a passionate developer showcasing my projects, skills, and creative work. Explore my journey in web development and design." />
+    content="Explore Jay Gupta's portfolio, featuring MERN stack development, React projects, UI/UX design, experience and creative work." />
   <meta name="author" content="Jay Gupta" />
-  <meta name="keywords"
-    content="Jay Gupta, Portfolio, Web Developer, Frontend Developer, React Developer, Projects, Skills" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jay Gupta","url":"https://jaygupta.co.in/","jobTitle":"MERN Stack Developer and UI/UX Designer","sameAs":["https://github.com/JayGupta930","https://www.linkedin.com/in/jaygupta930"]}</script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:type" content="website" />
@@ -68,7 +64,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Jay Gupta Portfolio Preview" />
   <meta property="og:site_name" content="Jay Gupta Portfolio" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="en_IN" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -81,7 +77,7 @@
   <!-- Theme Color -->
   <meta name="theme-color" content="#000000" />
 
-  <title>Jay Gupta - Portfolio</title>
+  <title>Jay Gupta | MERN Stack Developer &amp; UI/UX Designer</title>
 </head>
 
 <body>
