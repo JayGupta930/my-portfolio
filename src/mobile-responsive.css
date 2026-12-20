@@ -484,12 +484,6 @@
     appearance: none;
   }
   
-  /* Improve skill cards layout */
-  .skill-card {
-    min-height: 40px;
-    padding: 8px 12px;
-  }
-  
   /* Ensure project cards are properly sized */
   .project-card {
     min-height: 200px;

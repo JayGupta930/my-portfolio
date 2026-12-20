@@ -40,24 +40,6 @@
   #skills,
   #experience,
   #education { padding-inline: 6vw; }
-  #skills > div:last-child {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-  #skills > div:last-child > div {
-    width: 100%;
-    min-width: 0;
-    margin-bottom: 0;
-    padding: 24px 16px;
-  }
-  #skills h3 { font-size: 24px; }
-  #skills .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #skills .grid > div {
-    flex-direction: column;
-    gap: 8px;
-  }
-  #skills .grid > div > * { margin-inline: 0; }
 
   /* A left-hand timeline gives long roles and school names the full card width. */
   #experience > .relative > .absolute,
