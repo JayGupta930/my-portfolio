@@ -5,28 +5,57 @@ import "./DeveloperLife.css";
 // Each card has its own print proportions and tilt.
 const prints = [
   ["daylight", 1.55, -4],
-  ["midnight", 0.88, 5],
   ["cat", 0.94, -7],
   ["debug", 1.16, 3],
   ["sunset", 1, -3],
   ["bot", 0.94, 6],
   ["keyboard", 1.22, -5],
-  ["orbit", 0.92, 4],
   ["courier", 1.08, -6],
   ["arcade", 0.86, 5],
   ["commute", 1, -4],
   ["forest", 0.94, 3],
   ["rooftop", 0.85, -6],
+  ...Array.from({ length: 20 }, (_, index) => [
+    `variety-${String(index + 1).padStart(2, "0")}`,
+    [1, 0.914, 1, 0.75, 1.5, 0.75, 1, 1, 1, 0.667, 1, 1.5, 1.5, 0.75, 1, 0.914, 1, 0.75, 0.914, 0.75][index],
+    [-4, 5, -7, 3, -3, 6][index % 6],
+  ]).filter((_, index) => ![7, 8, 12].includes(index)),
+  ...Array.from({ length: 10 }, (_, index) => [
+    `extra-${String(index + 1).padStart(2, "0")}`,
+    [0.914, 0.75, 1, 1, 1, 0.75, 1, 1, 0.75, 1.778][index],
+    [-5, 4, -3, 6, -4, 3][index % 6],
+  ]),
 ];
+
+// Keep cool-toned cards separated by a different palette in the shuffled deck.
+const bluePrints = new Set(["daylight", "rooftop", "variety-14", "variety-19"]);
 
 export default function DeveloperLife() {
   const deck = useRef(null);
   const lastPoint = useRef(null);
   const sequence = useRef(0);
+  const remaining = useRef([]);
+  const previousIndex = useRef(null);
 
   function reveal(x, y) {
     const cards = deck.current.children;
-    const index = sequence.current++ % cards.length;
+    if (remaining.current.length === 0) {
+      const indices = Array.from({ length: cards.length }, (_, index) => index);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      remaining.current = indices;
+    }
+    const previousWasBlue = previousIndex.current !== null && bluePrints.has(prints[previousIndex.current][0]);
+    let position = remaining.current.findLastIndex((index) =>
+      index !== previousIndex.current && bluePrints.has(prints[index][0]) !== previousWasBlue
+    );
+    if (position === -1) position = remaining.current.findLastIndex((index) => index !== previousIndex.current);
+    if (position === -1) position = remaining.current.length - 1;
+    const [index] = remaining.current.splice(position, 1);
+    previousIndex.current = index;
+    sequence.current++;
     const card = cards[index];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const animations = reduced ? deck.current.getAnimations({ subtree: true }) : card.getAnimations();
