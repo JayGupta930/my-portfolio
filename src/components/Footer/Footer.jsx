@@ -1,16 +1,22 @@
-import { useState, useEffect, memo } from "react";
+import { useState, useEffect, useRef, useCallback, memo } from "react";
 import { Link } from "react-router-dom";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
+import { createNeedleField } from "./needleField";
+import "./Footer.css";
 
-const WallClock = () => {
+const NAME = "JAY GUPTA";
+const clockText = () => new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+const WallClock = ({ onTick }) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
     const timer = setInterval(() => {
       setTime(new Date());
+      onTick();
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [onTick]);
 
   const hours = time.getHours() % 12;
   const minutes = time.getMinutes();
@@ -63,6 +69,39 @@ const WallClock = () => {
 };
 
 const Footer = () => {
+  const footerRef = useRef(null);
+  const canvasRef = useRef(null);
+  const stageRef = useRef(null);
+  const clockRef = useRef(null);
+  const fieldRef = useRef(null);
+  const backToName = useRef(0);
+  const tick = useCallback(() => fieldRef.current?.tick(), []);
+
+  useEffect(() => {
+    const field = createNeedleField({
+      canvas: canvasRef.current,
+      host: footerRef.current,
+      stage: stageRef.current,
+      origin: clockRef.current,
+      word: NAME,
+    });
+    fieldRef.current = field;
+    return () => {
+      clearTimeout(backToName.current);
+      field?.dispose();
+      fieldRef.current = null;
+    };
+  }, []);
+
+  function showTime() {
+    clearTimeout(backToName.current);
+    fieldRef.current?.show(clockText());
+  }
+
+  function showName(delay = 0) {
+    clearTimeout(backToName.current);
+    backToName.current = setTimeout(() => fieldRef.current?.show(NAME), delay);
+  }
 
   const quickLinks = [
     { name: "About", path: "/about" },
@@ -81,7 +120,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" ref={footerRef}>
+      <canvas className="footer-field" ref={canvasRef} aria-hidden="true" />
       <div className="site-footer-grid">
         <div>
           <h2>Jay Gupta</h2>
@@ -103,10 +143,27 @@ const Footer = () => {
                 </a>
               ))}
             </div>
-            <WallClock />
+            {/* Hover or focus spells the time in the field; a tap shows it for a moment. */}
+            <button
+              type="button"
+              className="footer-clock"
+              ref={clockRef}
+              aria-label="Show the current time in large type"
+              onPointerEnter={(event) => event.pointerType === "mouse" && showTime()}
+              onPointerLeave={(event) => event.pointerType === "mouse" && showName()}
+              onFocus={(event) => event.currentTarget.matches(":focus-visible") && showTime()}
+              onBlur={() => showName()}
+              onClick={() => {
+                showTime();
+                showName(4000);
+              }}
+            >
+              <WallClock onTick={tick} />
+            </button>
           </div>
         </div>
       </div>
+      <div className="footer-stage" ref={stageRef} aria-hidden="true" />
     </footer>
   );
 };
