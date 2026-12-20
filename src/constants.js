@@ -1,26 +1,27 @@
-import htmlLogo from './assets/tech_logo/html.png';
-import cssLogo from './assets/tech_logo/css.png';
-import javascriptLogo from './assets/tech_logo/javascript.png';
-import reactjsLogo from './assets/tech_logo/reactjs.png';
-import nextjsLogo from './assets/tech_logo/nextjs.png';
-import tailwindcssLogo from './assets/tech_logo/tailwindcss.png';
-import materialuiLogo from './assets/tech_logo/materialui.png';
-import bootstrapLogo from './assets/tech_logo/bootstrap.png';
-import nodejsLogo from './assets/tech_logo/nodejs.png';
-import expressjsLogo from './assets/tech_logo/express.png';
-import mysqlLogo from './assets/tech_logo/mysql.png';
-import mongodbLogo from './assets/tech_logo/mongodb.png';
-import firebaseLogo from './assets/tech_logo/firebase.png';
-import cLogo from './assets/tech_logo/c.png';
-import cppLogo from './assets/tech_logo/cpp.png';
-import javaLogo from './assets/tech_logo/java.png';
-import pythonLogo from './assets/tech_logo/python.png';
-import gitLogo from './assets/tech_logo/git.png';
-import githubLogo from './assets/tech_logo/github.png';
-import vscodeLogo from './assets/tech_logo/vscode.png';
-import postmanLogo from './assets/tech_logo/postman.png';
+// Technology logos: Devicon (MIT), trimmed to the artwork and balanced to a shared 40px height.
+import htmlLogo from './assets/tech_logo/html.svg';
+import cssLogo from './assets/tech_logo/css.svg';
+import javascriptLogo from './assets/tech_logo/javascript.svg';
+import reactjsLogo from './assets/tech_logo/reactjs.svg';
+import nextjsLogo from './assets/tech_logo/nextjs.svg';
+import tailwindcssLogo from './assets/tech_logo/tailwindcss.svg';
+import materialuiLogo from './assets/tech_logo/materialui.svg';
+import bootstrapLogo from './assets/tech_logo/bootstrap.svg';
+import nodejsLogo from './assets/tech_logo/nodejs.svg';
+import expressjsLogo from './assets/tech_logo/express.svg';
+import mysqlLogo from './assets/tech_logo/mysql.svg';
+import mongodbLogo from './assets/tech_logo/mongodb.svg';
+import firebaseLogo from './assets/tech_logo/firebase.svg';
+import cLogo from './assets/tech_logo/c.svg';
+import cppLogo from './assets/tech_logo/cpp.svg';
+import javaLogo from './assets/tech_logo/java.svg';
+import pythonLogo from './assets/tech_logo/python.svg';
+import gitLogo from './assets/tech_logo/git.svg';
+import githubLogo from './assets/tech_logo/github.svg';
+import vscodeLogo from './assets/tech_logo/vscode.svg';
+import postmanLogo from './assets/tech_logo/postman.svg';
 import ilikaEarthLogo from './assets/exp_logo/ilika.png';
-import figmaLogo from './assets/tech_logo/figma.png';
+import figmaLogo from './assets/tech_logo/figma.svg';
 
 //  Education Section Logo's
 import SsipmtLogo from './assets/edu_logo/ssipmt.jpg';
@@ -35,8 +36,8 @@ export const SkillsInfo = [
       { name: 'HTML', logo: htmlLogo },
       { name: 'CSS', logo: cssLogo },
       { name: 'JavaScript', logo: javascriptLogo },
-      { name: 'React JS', logo: reactjsLogo },
-      { name: 'Next JS', logo: nextjsLogo },
+      { name: 'React.js', logo: reactjsLogo },
+      { name: 'Next.js', logo: nextjsLogo },
       { name: 'Tailwind CSS', logo: tailwindcssLogo },
       { name: 'Material UI', logo: materialuiLogo },
       { name: 'Bootstrap', logo: bootstrapLogo },
@@ -45,15 +46,15 @@ export const SkillsInfo = [
   {
     title: 'Backend',
     skills: [
-      { name: 'Node JS', logo: nodejsLogo },
-      { name: 'Express JS', logo: expressjsLogo },
+      { name: 'Node.js', logo: nodejsLogo },
+      { name: 'Express.js', logo: expressjsLogo },
       { name: 'MySQL', logo: mysqlLogo },
       { name: 'MongoDB', logo: mongodbLogo },
       { name: 'Firebase', logo: firebaseLogo },
     ],
   },
   {
-    title: 'Languages',
+    title: 'Programming Languages',
     skills: [
       { name: 'C', logo: cLogo },
       { name: 'C++', logo: cppLogo },
@@ -63,7 +64,7 @@ export const SkillsInfo = [
     ],
   },
   {
-    title: 'Tools',
+    title: 'Development Tools',
     skills: [
       { name: 'Git', logo: gitLogo },
       { name: 'GitHub', logo: githubLogo },
@@ -158,8 +159,12 @@ export const SkillsInfo = [
   
 export { projects } from "./components/Projects/projectData";
 
-// GitHub Years for contribution graph
-export const GithubYears = [2025, 2024];
+// Keep the contribution graph current as new years begin.
+const firstGithubYear = 2024;
+export const GithubYears = Array.from(
+  { length: Math.max(1, new Date().getFullYear() - firstGithubYear + 1) },
+  (_, index) => new Date().getFullYear() - index,
+);
 
 // Site Configuration
 export const SiteConfig = {
