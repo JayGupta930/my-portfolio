@@ -10,6 +10,8 @@ import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
 // Eagerly loaded components (critical for first paint)
 import About from "./components/About/About";
 import HeroSection from "./components/mainhero";
+import BackdropFilm from "./components/BackdropFilm/BackdropFilm";
+import Seo from "./components/Seo";
 
 // Lazy loaded below-the-fold components for better initial load
 const Skills = lazy(() => import("./components/Skills/Skills"));
@@ -143,59 +145,59 @@ const LandingPage = () => {
         <HeroSection introRef={sectionRef} />
         <About sectionRef={sectionRef} withPortrait />
       </div>
-      <hr className="section-rule" />
-      <Suspense fallback={<SectionLoader />}>
-        <Skills />
-      </Suspense>
-      <hr className="section-rule" />
-      <Suspense fallback={<SectionLoader />}>
-        <Experience />
-      </Suspense>
-      <hr className="section-rule" />
-      <Suspense fallback={<SectionLoader />}>
-        <Education />
-      </Suspense>
-      <hr className="section-rule" />
-      <ViewportSection minHeight={500}>
-        <GithubContribution />
-      </ViewportSection>
-      <hr className="section-rule" />
-      <Suspense fallback={<SectionLoader />}>
-        <div className="tech-loop">
-          <LogoLoop
-            logos={techLogos}
-            speed={55}
-            direction="left"
-            logoHeight={36}
-            gap={60}
-            hoverSpeed={0}
-            scaleOnHover
-            fadeOut
-            fadeOutColor="var(--canvas)"
-            ariaLabel="Technology partners"
+      <BackdropFilm>
+        <hr className="section-rule" />
+        <Suspense fallback={<SectionLoader />}>
+          <Skills />
+        </Suspense>
+        <hr className="section-rule" />
+        <Suspense fallback={<SectionLoader />}>
+          <Experience />
+        </Suspense>
+        <hr className="section-rule" />
+        <Suspense fallback={<SectionLoader />}>
+          <Education />
+        </Suspense>
+        <hr className="section-rule" />
+        <ViewportSection minHeight={500}>
+          <GithubContribution />
+        </ViewportSection>
+        <hr className="section-rule" />
+        <Suspense fallback={<SectionLoader />}>
+          <div className="tech-loop">
+            <LogoLoop
+              logos={techLogos}
+              speed={55}
+              direction="left"
+              logoHeight={36}
+              gap={60}
+              hoverSpeed={0}
+              scaleOnHover
+              ariaLabel="Technology partners"
+            />
+          </div>
+        </Suspense>
+
+        <ViewportSection minHeight="90svh">
+          <DeveloperLife />
+        </ViewportSection>
+
+        <hr className="section-rule" />
+        <ViewportSection minHeight={760}>
+          <MagicBento
+            textAutoHide={true}
+            enableStars={false}
+            enableSpotlight={true}
+            enableBorderGlow={true}
+            enableTilt={false}
+            enableMagnetism={false}
+            clickEffect={true}
+            spotlightRadius={300}
+            particleCount={12}
+            glowColor="157, 120, 245"
           />
-        </div>
-      </Suspense>
-
-      <ViewportSection minHeight="90svh">
-        <DeveloperLife />
-      </ViewportSection>
-
-      <hr className="section-rule" />
-      <ViewportSection minHeight={760}>
-        <MagicBento
-          textAutoHide={true}
-          enableStars={false}
-          enableSpotlight={true}
-          enableBorderGlow={true}
-          enableTilt={false}
-          enableMagnetism={false}
-          clickEffect={true}
-          spotlightRadius={300}
-          particleCount={12}
-          glowColor="157, 120, 245"
-        />
-      </ViewportSection>
+        </ViewportSection>
+      </BackdropFilm>
     </>
   );
 };
@@ -213,6 +215,7 @@ const App = () => {
       <div className="site-shell">
         <div className="site-content">
           <Navbar />
+          <Seo />
           <ScrollToTop />
           <Suspense fallback={<PageLoader />}>
             <Routes>
