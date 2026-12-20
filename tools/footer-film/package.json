@@ -1,0 +1,12 @@
+{
+  "name": "footer-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wide": "node render.mjs wide",
+    "compact": "node render.mjs compact"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
