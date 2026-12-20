@@ -1,0 +1,43 @@
+.backdrop-film {
+  /* Panels and cards take their fill from --surface: here it is glass. */
+  --surface: #11111f94;
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0); /* keeps the fixed film out of the hero and the footer */
+}
+
+/* The tint. The page colour melts into the film at the top and returns before the footer. */
+.backdrop-film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--canvas), #0808126b min(60svh, 520px), #0808126b calc(100% - 240px), var(--canvas));
+}
+
+.backdrop-film__video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.backdrop-film :is(.panel, .card) {
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.backdrop-film .developer-life {
+  background:
+    radial-gradient(ellipse 48% 56% at 38% 49%, #8245ec24, transparent),
+    radial-gradient(ellipse 34% 49% at 69% 48%, #22d3ee0d, transparent);
+}
+
+/* The logos fade by mask: a fade to the page colour would show as dark boxes on the film. */
+.backdrop-film .tech-loop {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 clamp(24px, 8%, 120px) calc(100% - clamp(24px, 8%, 120px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 clamp(24px, 8%, 120px) calc(100% - clamp(24px, 8%, 120px)), transparent);
+}
