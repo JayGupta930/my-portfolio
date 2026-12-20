@@ -1,0 +1,128 @@
+/* One short band of copy; the name below it is drawn by needleField.js. */
+.site-footer {
+  --stage: 168px;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58% 62% at 50% 100%, #5a2ec24d, transparent),
+    var(--canvas);
+}
+
+.footer-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.footer-stage {
+  width: var(--content);
+  height: var(--stage);
+  margin-inline: auto;
+}
+
+.site-footer .site-footer-grid {
+  grid-template-columns: minmax(0, 1fr) max-content 260px;
+  gap: 24px clamp(32px, 5vw, 80px);
+  padding-block: 28px 14px;
+}
+
+.site-footer .site-footer-grid > div {
+  grid-column: auto;
+}
+
+.site-footer h2 {
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.site-footer .site-footer-grid p {
+  margin-top: 8px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer .site-footer-grid h3 {
+  margin-bottom: 12px;
+}
+
+.site-footer .footer-links {
+  grid-template-columns: repeat(4, max-content);
+  gap: 8px clamp(20px, 2vw, 32px);
+}
+
+.site-footer .footer-connect {
+  align-items: flex-start;
+}
+
+.site-footer .footer-connect a {
+  background: var(--canvas);
+}
+
+/* The clock stands beside the heading instead of hanging below it. */
+.footer-clock {
+  margin-top: -30px;
+  border-radius: 50%;
+  transition: box-shadow var(--ease);
+}
+
+.footer-clock:hover {
+  box-shadow: 0 0 0 5px var(--tint), 0 0 28px #7541dc80;
+}
+
+@media (max-width: 1050px) {
+  .site-footer {
+    --stage: 150px;
+  }
+
+  .site-footer .site-footer-grid {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 14px 32px;
+  }
+
+  .site-footer .site-footer-grid > :nth-child(2) {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .site-footer .site-footer-grid > :nth-child(2) h3 {
+    margin-bottom: 2px;
+  }
+
+  .site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+  }
+
+  .site-footer .footer-links a {
+    padding-block: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-footer {
+    --stage: 190px;
+  }
+
+  .site-footer .site-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .site-footer .site-footer-grid > :nth-child(2) {
+    grid-area: auto;
+  }
+
+  .site-footer .footer-links {
+    justify-content: flex-start;
+    gap: 0 22px;
+  }
+
+  .site-footer .footer-connect {
+    max-width: none;
+  }
+}
