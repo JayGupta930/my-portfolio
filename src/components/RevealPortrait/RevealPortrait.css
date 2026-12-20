@@ -1,0 +1,64 @@
+.reveal-portrait {
+  --reveal-height: 80vh;
+  width: min(100%, var(--reveal-height) * 2 / 3);
+  margin-inline: auto;
+}
+
+.reveal-portrait__frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Fade every side into the page so the picture has no visible rectangle. */
+  --fade: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent), linear-gradient(transparent, #000 9%, #000 88%, transparent);
+  -webkit-mask-image: var(--fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade);
+  mask-composite: intersect;
+}
+
+.reveal-portrait__frame > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* The whole face: keyboard focus, reduced motion, no WebGL, and the "D" alignment view. */
+.reveal-portrait__face {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.reveal-portrait__frame:focus { outline: none; }
+/* The frame fades at its sides, so the focus ring sits on the wrapper. */
+.reveal-portrait:has(.reveal-portrait__frame:focus-visible) { outline: 2px solid var(--accent, #bba1ff); outline-offset: 4px; border-radius: var(--radius, 18px); }
+.reveal-portrait__frame:focus-visible .reveal-portrait__face,
+.reveal-portrait:not(.has-spotlight).is-touched .reveal-portrait__face { opacity: 1; }
+@media (hover: hover) {
+  .reveal-portrait:not(.has-spotlight) .reveal-portrait__frame:hover .reveal-portrait__face { opacity: 1; }
+}
+.reveal-portrait.is-debug .reveal-portrait__face { opacity: .5; transition: none; }
+.reveal-portrait.is-debug canvas { visibility: hidden; }
+
+.reveal-portrait__hint {
+  margin-top: 12px;
+  padding-left: .2em;
+  font: 500 12px/1.5 Poppins, sans-serif;
+  letter-spacing: .2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--body, #c4c3d4);
+  transition: opacity 600ms ease-out;
+}
+.reveal-portrait.is-revealed .reveal-portrait__hint { opacity: 0; }
+.reveal-portrait__hint-tap { display: none; }
+@media (hover: none) {
+  .reveal-portrait__hint-hover { display: none; }
+  .reveal-portrait__hint-tap { display: inline; }
+}
